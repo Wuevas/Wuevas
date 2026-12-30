@@ -31,7 +31,7 @@ T = {
   ], visit="Visit the site",
   h_behind="After launch, we keep watching", behind="Our server checks the products and sites we run through the day, and tests the ResumeYa checkout every morning. When something breaks, it alerts us.",
   h_about="Who builds this", about=["I’m Jose Bonaguro. I have spent about ten years running restaurant operations, and I taught myself to write software.",
-    "Everything on this page is mine from the first idea to the version people use. I work in English and Spanish, and I answer every message myself."],
+    "I plan, build and run what you see on this page. I work in English and Spanish, and I answer every message myself."],
   h_contact="Tell me what you need", contact="Write a few lines: what it is for, who will use it, and by when. I read every one.", mail="Email Jose",
   foot="© 2026 Wuevas. Tampa, Florida.", foot_local="Websites for local businesses", foot_priv="Privacy", foot_grant="Supported by ElevenLabs Grants", subject="A project for Wuevas"),
 "es": dict(
@@ -59,7 +59,7 @@ T = {
   ], visit="Ver el sitio",
   h_behind="Después de publicar, seguimos pendientes", behind="Nuestro servidor revisa durante el día los productos y sitios que manejamos, y prueba el pago de ResumeYa cada mañana. Si algo falla, nos avisa.",
   h_about="Quién hace esto", about=["Soy Jose Bonaguro. Llevo unos diez años dirigiendo operaciones de restaurantes, y aprendí a programar por mi cuenta.",
-    "Todo lo que ves en esta página lo llevé yo, desde la primera idea hasta la versión que la gente usa. Trabajo en español y en inglés, y contesto cada mensaje yo mismo."],
+    "Yo planeo, construyo y mantengo lo que ves en esta página. Trabajo en español y en inglés, y contesto cada mensaje yo mismo."],
   h_contact="Cuéntame qué necesitas", contact="Escribe unas líneas: para qué es, quién lo va a usar y para cuándo. Leo todos los mensajes.", mail="Escribir a Jose",
   foot="© 2026 Wuevas. Tampa, Florida.", foot_local="Sitios para negocios locales", foot_priv="Privacidad (en inglés)", foot_grant="Con el apoyo de ElevenLabs Grants", subject="Un proyecto para Wuevas"),
 }
