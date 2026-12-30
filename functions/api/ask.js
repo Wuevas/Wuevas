@@ -67,17 +67,22 @@ export async function onRequestPost({ request, env }) {
   if (!q) return json({ error: "empty" }, 400);
   if (!env.AI) return json({ error: "no-ai" }, 503);
   try {
-    const ask = async (system, user) => {
+    const once = async (system, user) => {
       const r = await env.AI.run(MODEL, { messages: [{ role: "system", content: system }, { role: "user", content: user }], max_tokens: 90, temperature: 0, chat_template_kwargs: { enable_thinking: false } });
       const text = typeof r?.response === "string" ? r.response : r?.response ? JSON.stringify(r.response) : r?.choices?.[0]?.message?.content || (r?.output || []).flatMap(o => o.content || []).map(c => c.text || "").join("") || "";
       return JSON.parse(text.replace(/<think>[\s\S]*?<\/think>/g, "").match(/\{[\s\S]*\}/)[0]);
     };
+    // A call fails now and then (busy model). One more try fixes it.
+    const ask = (system, user) => once(system, user).catch(() => new Promise(r => setTimeout(r, 250)).then(() => once(system, user)));
     const [o, same] = await Promise.all([
       ask(SYS, `${last ? `(The last job they asked about: ${last}. Use it only if this message continues it.)\n` : ""}Message: ${JSON.stringify(q)}`),
       saved.length ? ask(SAME, `Saved questions:\n${saved.map((s, i) => `${i}: ${JSON.stringify(s)}`).join("\n")}\nMessage: ${JSON.stringify(q)}`).catch(() => null) : null
     ]);
-    const n = Number.isInteger(same?.n) && same.n >= 0 && same.n < saved.length ? same.n : null;
+
     const topics = (Array.isArray(o.topics) ? o.topics : [o.topics]).filter(t => Object.hasOwn(T, t)).slice(0, 2), sq = Number(o.sqft);
+    // A price or time question about one of the five jobs keeps the owner's price list; anything else prefers his saved answer.
+    const priced = JOBS.includes(o.job) && topics.some(t => t === "price" || t === "time");
+    const n = !priced && Number.isInteger(same?.n) && same.n >= 0 && same.n < saved.length ? same.n : null;
     return json({ saved: n, lang: o.lang === "es" ? "es" : "en", topics: topics.length ? topics : ["none"], job: JOBS.includes(o.job) ? o.job : null, sqft: sq > 0 && sq < 20000 ? Math.round(sq) : null });
   } catch (e) { return json({ error: "ai" }, 502); }
 }
