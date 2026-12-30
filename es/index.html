@@ -730,16 +730,27 @@
       text-transform: uppercase;
       margin-bottom: 1.15em;
     }
-    .about .section-title { font-size: clamp(45px, 5.1vw, 134px); }
+    .about .section-title { font-size: clamp(30px, 2.9vw, 78px); letter-spacing: -.055em; }
     .bio {
       margin-top: 1em;
       max-width: 32em;
       color: #d4d7e0;
-      font-size: clamp(19px, 1.87vw, 49px);
+      font-size: clamp(19px, 1.7vw, 46px);
       letter-spacing: -.026em;
       line-height: 1.48;
       text-wrap: pretty;
     }
+    .facts { margin: 1.5em 0 0; max-width: 46em; border-top: 1px solid #494c55; }
+    .facts div {
+      display: grid;
+      grid-template-columns: 9.5em minmax(0, 1fr);
+      gap: 1em;
+      align-items: baseline;
+      padding-block: .7em;
+      border-bottom: 1px solid #494c55;
+    }
+    .facts dt { color: var(--acid); letter-spacing: -.03em; }
+    .facts dd { margin: 0; font-size: clamp(17px, 1.35vw, 36px); line-height: 1.4; letter-spacing: -.02em; }
     .email {
       display: inline-flex;
       align-items: center;
@@ -747,7 +758,7 @@
       min-height: 48px;
       margin-top: 1.3em;
       color: white;
-      font-size: clamp(22px, 2.25vw, 60px);
+      font-size: clamp(20px, 1.7vw, 46px);
       font-weight: 700;
       letter-spacing: -.04em;
       border-bottom: 2px solid var(--acid);
@@ -849,7 +860,8 @@
       }
       .portrait { width: min(55%, 245px); }
       .about-label { margin-bottom: .85em; }
-      .about .section-title { font-size: clamp(42px, 10vw, 66px); }
+      .about .section-title { font-size: clamp(30px, 7.6vw, 46px); }
+      .facts div { grid-template-columns: minmax(0, 1fr); gap: .15em; }
       .bio { font-size: 19px; }
       .email { margin-top: 1.1em; }
       .footer-line {
@@ -1247,7 +1259,13 @@
           <div class="about-copy">
             <p class="about-label mono">Quién soy</p>
             <h2 class="section-title" id="about-title">Jose Bonaguro</h2>
-            <p class="bio">Dirigí operaciones de restaurantes por unos diez años y aprendí a programar por mi cuenta. Vivo en Tampa y trabajo en español y en inglés.</p>
+            <p class="bio">Llevo unos diez años dirigiendo restaurantes. Aprendí a programar por mi cuenta, y ahora hago herramientas para los problemas que conozco del trabajo.</p>
+            <dl class="facts">
+              <div><dt class="mono">Restaurantes</dt><dd>Gerente general, gerente de operaciones y entrenador para aperturas de locales nuevos</dd></div>
+              <div><dt class="mono">Hecho</dt><dd>3 productos y 2 páginas para clientes</dd></div>
+              <div><dt class="mono">También manejo</dt><dd>Los pagos, los servidores, las automatizaciones y la IA que usan</dd></div>
+              <div><dt class="mono">Idiomas</dt><dd>Español e inglés</dd></div>
+            </dl>
             <a class="email" href="mailto:admin@wuevas.com">
               admin@wuevas.com
               <svg class="out-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-up-right"/></svg>

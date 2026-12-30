@@ -31,7 +31,9 @@ T = [
  ('>Two locations in Ecuador<', '>Dos locales en Ecuador<'), ('A Spanish-language website for a café and bistro. Guests can look through the menu and reserve a table.', 'Página en español para un café y bistró. Los clientes ven el menú y reservan una mesa.'),
  ('A website for a Tampa lawn care company. Homeowners can see the services and request an estimate.', 'Página para una empresa de cuidado de césped en Tampa. Los clientes ven los servicios y piden un presupuesto.'),
  ('aria-label="Jose Bonaguro’s initials"', 'aria-label="Iniciales de Jose Bonaguro"'), ('>About me<', '>Quién soy<'),
- ('I spent about ten years running restaurant operations and taught myself to write software. I’m based in Tampa and work in English and Spanish.', 'Dirigí operaciones de restaurantes por unos diez años y aprendí a programar por mi cuenta. Vivo en Tampa y trabajo en español y en inglés.'),
+ ('I’ve spent about ten years running restaurants. I taught myself to write software, and now I build tools for the problems I know from work.', 'Llevo unos diez años dirigiendo restaurantes. Aprendí a programar por mi cuenta, y ahora hago herramientas para los problemas que conozco del trabajo.'),
+ ('>Restaurants</dt>', '>Restaurantes</dt>'), ('General manager, operations manager and trainer for new openings', 'Gerente general, gerente de operaciones y entrenador para aperturas de locales nuevos'), ('>Built</dt>', '>Hecho</dt>'), ('3 products and 2 client websites', '3 productos y 2 páginas para clientes'),
+ ('>I also run</dt>', '>También manejo</dt>'), ('The payments, servers, automations and AI behind them', 'Los pagos, los servidores, las automatizaciones y la IA que usan'), ('>Languages</dt>', '>Idiomas</dt>'), ('<dd>English and Spanish</dd>', '<dd>Español e inglés</dd>'),
  ('aria-label="Wuevas, back to top"', 'aria-label="Wuevas, volver arriba"'), ('aria-label="Footer"', 'aria-label="Pie de página"'), ('<a href="/privacy.html">Privacy</a>', '<a href="/privacy.html">Privacidad (en inglés)</a>'), ('alt="Supported by ElevenLabs Grants"', 'alt="Con el apoyo de ElevenLabs Grants"'),
 ]
 for a, b in T:
