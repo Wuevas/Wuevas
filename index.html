@@ -1,70 +1,1567 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wuevas | Software and websites you can open and try</title><meta name="description" content="Web apps, websites and automation built by Jose Bonaguro in Tampa. Open each project and try it.">
-<link rel="canonical" href="https://wuevas.com/"><link rel="alternate" hreflang="en" href="https://wuevas.com/"><link rel="alternate" hreflang="es" href="https://wuevas.com/es/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://wuevas.com/"><meta property="og:title" content="Wuevas | Software and websites you can open and try"><meta property="og:description" content="Web apps, websites and automation built by Jose Bonaguro in Tampa. Open each project and try it."><meta property="og:image" content="https://wuevas.com/img/projects/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ED8XCH88J2"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ED8XCH88J2');</script>
-<style>
-@font-face{font-family:Bitter;src:url(/fonts/bitter.woff2) format("woff2");font-weight:400 800;font-display:swap}
-@font-face{font-family:"DM Sans";src:url(/fonts/dmsans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--ink:#1f2620;--muted:#56605a;--paper:#f7f1e6;--cream:#fffaf2;--line:#d9cfbf;--chile:#a93a1c;--chile2:#8c2f16;--forest:#24402f}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 "DM Sans",sans-serif}
-a{color:inherit;text-underline-offset:4px}img{display:block;width:100%;height:auto}
-.wrap{max-width:2200px;margin:0 auto;padding:0 clamp(20px,4vw,96px)}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;min-height:72px}
-.logo{display:inline-flex;align-items:center;min-height:48px;font:800 26px/1 Bitter,serif;text-decoration:none}
-nav{display:flex;gap:0 24px}nav a{display:inline-flex;align-items:center;min-height:48px;font-weight:500;color:var(--muted)}
-nav a.sec{display:none}
-h1,h2,h3{font-family:Bitter,serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
-h1{font-weight:800;font-size:40px;line-height:1.1}h2{font-weight:800;font-size:32px;line-height:1.15}h3{font-weight:700;font-size:26px;line-height:1.2}
-p{margin:0;text-wrap:pretty}
-.hero{display:grid;gap:40px;padding:16px 0 72px}
-.sub{font-size:19px;color:var(--muted);margin:16px 0 24px}
-.act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:10px;background:var(--chile);color:var(--cream);font-weight:700;text-decoration:none}
-.btn:hover{background:var(--chile2)}.txt{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
-a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}.btn:focus-visible{outline-color:var(--ink)}
-.stage{position:relative;padding:0 0 32px}
-.screen{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(31,38,32,.14)}
-.phone{position:absolute;right:8px;bottom:0;width:27%;border:5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 14px 30px rgba(31,38,32,.28)}
-.band{background:var(--forest);color:var(--cream);padding:72px 0}
-.item{display:grid;gap:24px;padding-top:40px}.item+.item{margin-top:48px;border-top:1px solid rgba(255,250,242,.25);padding-top:48px}
-.item .screen{border:0;box-shadow:0 18px 40px rgba(0,0,0,.28)}
-.kind{font-size:16px;margin:6px 0 14px;opacity:.88}
-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:20px 0 24px;font-size:16px}dt{opacity:.8}dd{margin:0}
-.sites{padding:72px 0}.pair{display:grid;gap:48px;margin-top:32px}.pair h3{margin:20px 0 6px;font-size:24px}.pair p{color:var(--muted)}
-.duo{border-top:1px solid var(--line);padding:56px 0 72px;display:grid;gap:48px}.duo h2{font-size:28px;margin-bottom:14px}.duo p+p{margin-top:14px}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffbcda">
+  <meta name="description" content="Software by Jose Bonaguro in Tampa. Try Costo Claro, ResumeYa and QuoteFlow.">
+  <title>Wuevas — Software by Jose Bonaguro</title>
+  <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: Anton;
+      src: url("/fonts/anton-400.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Manrope;
+      src: url("/fonts/manrope-500.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Manrope;
+      src: url("/fonts/manrope-800.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+    }
 
-.contact{background:var(--cream);border-top:1px solid var(--line);padding:64px 0}.contact .wrap{display:grid;gap:20px}
-.mail{font-weight:700;word-break:break-word;display:inline-flex;align-items:center;min-height:48px}
-footer{padding:28px 0 36px;font-size:16px;background:var(--forest);color:var(--cream)}footer img{width:220px}footer .wrap{display:flex;flex-wrap:wrap;gap:0 28px;align-items:center}footer a,footer span{display:inline-flex;align-items:center;min-height:48px}
-@media(min-width:720px){nav a.sec{display:inline-flex}.pair{grid-template-columns:1fr 1fr;gap:40px}}
-@media(min-width:960px){
- body{font-size:clamp(18px,.55vw + 11.5px,24px)}.sub{font-size:1.1em}.kind,dl{font-size:.9em}
- .hero{grid-template-columns:5fr 8fr;gap:4vw;align-items:center;padding:24px 0 88px}h1{font-size:clamp(50px,4.4vw,96px)}h2{font-size:clamp(38px,2.9vw,64px)}h3{font-size:clamp(30px,2.2vw,46px)}
- .item{grid-template-columns:8fr 5fr;gap:4vw;align-items:center}.item:nth-of-type(even) .body{order:-1}.item:nth-of-type(even){grid-template-columns:5fr 8fr}
- .pair{gap:4vw}.pair h3{font-size:1.4em}
- .duo{grid-template-columns:1fr 1fr;gap:4vw}.duo h2{font-size:1.6em}
- .contact .wrap{grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head>
-<body><div class="wrap"><header><a class="logo" href="/">Wuevas</a><nav><a class="sec" href="#projects">Projects</a><a class="sec" href="#about">About</a><a class="sec" href="#contact">Contact</a><a href="/es/" lang="es">Español</a></nav></header></div>
-<main><div class="wrap"><section class="hero"><div><h1>See what we build. Then try it yourself.</h1><p class="sub">Wuevas is Jose Bonaguro’s software studio in Tampa. We build web apps, websites and automation, in English and Spanish. Open any project below.</p><div class="act"><a class="btn" href="#projects">See the projects</a><a class="txt" href="mailto:admin@wuevas.com?subject=A%20project%20for%20Wuevas">Email Jose</a></div></div>
-<div class="stage"><div class="screen"><img src="/img/projects/costo-claro.webp" width="1600" height="1000" alt="Costo Claro asking its owner about two prices, with ResumeYa open on a phone" fetchpriority=high></div><div class="phone"><img src="/img/projects/resumeya-phone.webp" width="390" height="844" alt="" fetchpriority=high></div></div></section></div>
-<section class="band" id="projects"><div class="wrap"><h2>Products</h2>
-<article class="item" id="resumeya"><div class="screen"><img src="/img/projects/resumeya.webp" width="1600" height="1000" alt="ResumeYa home page: Spanish work history on the left becomes an English resume" loading=lazy></div><div class="body"><h3>ResumeYa</h3><p class="kind">Web app with payments</p><p class="lead">A worker writes their experience in Spanish and gets a resume in English for US jobs. The preview is free; the download is paid.</p>
-<dl><dt>Language</dt><dd>Spanish</dd><dt>Built with</dt><dd>Firebase, Stripe, Gemini</dd></dl><div class="act"><a class="btn" href="https://resumeya.com">Try the free preview</a></div></div></article>
-<article class="item" id="costo-claro"><div class="screen"><img src="/img/projects/costo-claro.webp" width="1600" height="1000" alt="Costo Claro comparing two prices for the same cheese and a dish that costs 57% of its price" loading=lazy></div><div class="body"><h3>Costo Claro</h3><p class="kind">Restaurant software</p><p class="lead">Shows a restaurant what every plate really costs. When a price looks wrong or a dish stops making money, it asks. A restaurant client pays for it today.</p>
-<dl><dt>Language</dt><dd>Spanish</dd><dt>Built with</dt><dd>Cloudflare Pages, D1</dd></dl><div class="act"><a class="btn" href="/demo/costo-claro/">Try the demo</a></div></div></article>
-<article class="item" id="quoteflow"><div class="screen"><img src="/img/projects/quoteflow.webp" width="1600" height="1000" alt="QuoteFlow with a cleaning quote open and three quotes in the list" loading=lazy></div><div class="body"><h3>QuoteFlow</h3><p class="kind">Quotes for cleaning companies</p><p class="lead">Write the quote, email it, follow up, and mark it won or lost. The demo has everything except the real email.</p>
-<dl><dt>Language</dt><dd>English</dd><dt>Built with</dt><dd>React, Cloudflare Workers, Supabase</dd></dl><div class="act"><a class="btn" href="/demo/quoteflow/">Try the demo</a></div></div></article>
-</div></section>
-<div class="wrap"><section class="sites"><h2>Client websites</h2><div class="pair"><article><div class="screen"><img src="/img/projects/charlies.webp" width="1600" height="1000" alt="Charlie’s home page with pancakes and bacon" loading=lazy></div><h3>Charlie’s Café &amp; Bistro</h3><p>Restaurant with two locations in Ecuador. Menu for each location and table requests by WhatsApp.</p><a class="txt" href="https://charliesbakerybistro.com">Visit the site</a></article><article><div class="screen"><img src="/img/projects/mr-budz.webp" width="1600" height="1000" alt="Mr. Bud’z home page with a mower on a Tampa lawn" loading=lazy></div><h3>Mr. Bud’z Lawn Care</h3><p>Lawn care in Tampa. Before and after photos, and a form for a free estimate.</p><a class="txt" href="https://mrbudzlawncare.com">Visit the site</a></article></div></section>
-<div class="duo"><section id="about"><h2>Who builds this</h2><p>I’m Jose Bonaguro. I have spent about ten years running restaurant operations, and I taught myself to write software.</p><p>I plan, build and run what you see on this page. I work in English and Spanish, and I answer every message myself.</p></section><section><h2>After launch, we keep watching</h2><p>Our server checks the products and sites we run through the day, and tests the ResumeYa checkout every morning. When something breaks, it alerts us.</p></section></div></div>
-<section class="contact" id="contact"><div class="wrap"><div><h2>Tell me what you need</h2></div><div><p>Write a few lines: what it is for, who will use it, and by when. I read every one.</p><div class="act" style="margin-top:20px"><a class="btn" href="mailto:admin@wuevas.com?subject=A%20project%20for%20Wuevas">Email Jose</a><a class="mail" href="mailto:admin@wuevas.com?subject=A%20project%20for%20Wuevas">admin@wuevas.com</a></div></div></div></section></main>
-<footer><div class="wrap"><span>© 2026 Wuevas. Tampa, Florida.</span><a href="https://tampabizsolutions.com/">Websites for local businesses</a><a href="/privacy.html">Privacy</a><a href="https://elevenlabs.io/startup-grants"><img src="https://eleven-public-cdn.elevenlabs.io/payloadcms/cy7rxce8uki-IIElevenLabsGrants%201.webp" alt="Supported by ElevenLabs Grants" loading="lazy"></a></div></footer>
-</body></html>
+    :root {
+      --pink: #ffbcda;
+      --ink: #1b151c;
+      --red: #ff5345;
+      --white: #ffffff;
+      --blush: #ffe4ef;
+      --muted: #ddcfd8;
+      --rule: #65535f;
+      --edge: 4.7vw;
+      --body: clamp(1rem, 1.34vw, 2.15rem);
+      --small: clamp(1rem, 1.16vw, 1.85rem);
+      --line: max(2px, .13vw);
+      --display: Anton, Impact, "Arial Narrow", sans-serif;
+      --sans: Manrope, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 1.5rem;
+    }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--ink);
+      font: 500 var(--body)/1.5 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, p, figure, ul {
+      margin: 0;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      min-width: 48px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      min-width: 48px;
+      min-height: 48px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    img {
+      height: auto;
+    }
+
+    strong {
+      font-weight: 800;
+    }
+
+    :focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 6px;
+    }
+
+    ::selection {
+      background: var(--ink);
+      color: var(--pink);
+    }
+
+    .dark ::selection {
+      background: var(--pink);
+      color: var(--ink);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      padding: 0;
+      margin: -1px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .icon {
+      width: 1.24em;
+      height: 1.24em;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pink {
+      background: var(--pink);
+    }
+
+    .dark {
+      color: var(--white);
+      background: var(--ink);
+    }
+
+    .masthead {
+      padding-inline: var(--edge);
+      background: var(--pink);
+    }
+
+    .masthead-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: clamp(78px, 6.65vw, 170px);
+      border-bottom: var(--line) solid var(--ink);
+    }
+
+    .wordmark {
+      font-size: clamp(2rem, 3.15vw, 5rem);
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -.083em;
+      padding-bottom: .12em;
+    }
+
+    .wordmark svg {
+      width: .69em;
+      height: .8em;
+      flex: none;
+      margin-left: .13em;
+      transform: translateY(-.11em);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.25rem, 3.3vw, 5.5rem);
+      font-size: var(--small);
+      font-weight: 800;
+      letter-spacing: -.025em;
+    }
+
+    .nav a {
+      justify-content: center;
+      gap: .35em;
+    }
+
+    .nav .icon {
+      width: 1em;
+      height: 1em;
+    }
+
+    .nav a:hover, .footer-link:hover {
+      text-decoration: underline;
+      text-underline-offset: .3em;
+      text-decoration-thickness: 2px;
+    }
+
+    /* The front of the menu */
+
+    .hero {
+      padding: 3.15vw var(--edge) 3.65vw;
+      display: grid;
+      grid-template-columns: 48% 52%;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-heading {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: end;
+      min-width: 0;
+      line-height: 1;
+    }
+
+    .hero-heading svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      fill: var(--ink);
+      font-family: var(--display);
+      font-weight: 400;
+    }
+
+    .hero-copy {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+      padding-top: 1.1vw;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy p {
+      max-width: 27em;
+      font-size: clamp(1.08rem, 1.55vw, 2.5rem);
+      line-height: 1.45;
+      letter-spacing: -.025em;
+      text-wrap: pretty;
+    }
+
+    .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.1em;
+      padding: .83em 1.3em;
+      min-height: max(56px, 4.75vw);
+      background: var(--ink);
+      color: var(--white);
+      font-size: clamp(1.06rem, 1.44vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+      border: var(--line) solid var(--ink);
+      transition: background-color .2s, color .2s, transform .2s, box-shadow .2s;
+    }
+
+    .action .icon {
+      width: 1.45em;
+      height: 1.45em;
+      transition: transform .22s;
+    }
+
+    .action:hover {
+      color: var(--ink);
+      background: var(--white);
+      box-shadow: .25em .25em 0 var(--ink);
+      transform: translate(-.12em, -.12em);
+    }
+
+    .action:hover .icon {
+      transform: translate(.1em, -.1em);
+    }
+
+    .action:active {
+      transform: translate(0, 0);
+      box-shadow: none;
+    }
+
+    .action:focus-visible {
+      outline-color: var(--ink);
+    }
+
+    .hero-action {
+      margin-top: max(1.35rem, 1.8vw);
+    }
+
+    /* The waiter is one large, keyboard-operable illustration. */
+
+    .waiter {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      position: relative;
+      display: block;
+      width: 103%;
+      margin-left: -1.5%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      aspect-ratio: 760 / 660;
+      appearance: none;
+      touch-action: manipulation;
+      cursor: default;
+    }
+
+    .has-js .waiter {
+      cursor: pointer;
+    }
+
+    .waiter:focus-visible {
+      outline-offset: 0;
+      outline-style: dashed;
+      border-radius: 8%;
+    }
+
+    .waiter-art {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .ink-drawing {
+      fill: var(--ink);
+      stroke: var(--ink);
+      stroke-width: 7;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .waiter .lid {
+      transform-origin: 576px 244px;
+      transition: transform .54s cubic-bezier(.2,.86,.28,1.15);
+    }
+
+    .waiter .reveal-rays {
+      opacity: 0;
+      transform-origin: 580px 200px;
+      transform: scale(.65);
+      transition: opacity .2s, transform .4s;
+    }
+
+    .waiter .open-eye {
+      transform-origin: 179px 88px;
+      transition: transform .14s;
+    }
+
+    .waiter .wink {
+      opacity: 0;
+    }
+
+    .waiter.is-open .lid {
+      transform: translate(13px, -106px) rotate(13deg);
+    }
+
+    .waiter.is-open .reveal-rays {
+      opacity: 1;
+      transform: scale(1);
+      transition-delay: .2s;
+    }
+
+    .waiter.is-open .open-eye,
+    .hero:has(.hero-action:hover) .open-eye,
+    .hero:has(.hero-action:focus-visible) .open-eye {
+      transform: scaleY(0);
+    }
+
+    .waiter.is-open .wink,
+    .hero:has(.hero-action:hover) .wink,
+    .hero:has(.hero-action:focus-visible) .wink {
+      opacity: 1;
+    }
+
+    .lid-hint {
+      display: none;
+      position: absolute;
+      top: 59.5%;
+      right: 1%;
+      width: 24%;
+      transform: rotate(-8deg);
+      font-size: clamp(1rem, 1.33vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      white-space: nowrap;
+    }
+
+    .has-js .lid-hint {
+      display: block;
+    }
+
+    .hint-arrow {
+      display: none;
+    }
+
+    .has-js .hint-arrow {
+      display: block;
+    }
+
+    .waiter:not(.is-open) .cover-label,
+    .waiter.is-open .lift-label {
+      display: none;
+    }
+
+    @media (hover: hover) {
+      .waiter:not(.is-open):not(:disabled):hover .lid {
+        transform: translateY(-8px) rotate(-2deg);
+      }
+
+      .waiter:not(:disabled):hover .lid-hint {
+        text-decoration: underline;
+        text-underline-offset: .2em;
+      }
+    }
+
+    /* Product index and the continuous product column */
+
+    .work {
+      padding: 6.7vw var(--edge) 7.6vw;
+      display: grid;
+      grid-template-columns: 30% 63%;
+      justify-content: space-between;
+      align-items: start;
+    }
+
+    .work-index {
+      position: sticky;
+      top: 4vw;
+      min-width: 0;
+    }
+
+    .display {
+      font-family: var(--display);
+      font-weight: 400;
+      text-transform: uppercase;
+      line-height: 1.02;
+      letter-spacing: -.025em;
+    }
+
+    .work-title {
+      font-size: 6.85vw;
+      color: var(--pink);
+      margin-left: -.018em;
+    }
+
+    .index-nav {
+      margin-top: 3vw;
+      border-top: 1px solid var(--rule);
+    }
+
+    .index-nav a {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      gap: 1em;
+      padding-block: .85em;
+      border-bottom: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: clamp(1.1rem, 1.6vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      transition: color .2s;
+    }
+
+    .index-nav a .icon {
+      transition: transform .24s;
+    }
+
+    .index-nav a:hover, .index-nav a[aria-current] {
+      color: var(--pink);
+    }
+
+    .index-nav a[aria-current] .icon {
+      transform: rotate(-45deg);
+    }
+
+    .server-note {
+      margin-top: 3vw;
+      color: var(--muted);
+      font-size: var(--small);
+      line-height: 1.65;
+      max-width: 29em;
+    }
+
+    .server-note svg {
+      width: 2.25em;
+      margin-bottom: .75em;
+      color: var(--pink);
+    }
+
+    .product-column {
+      min-width: 0;
+    }
+
+    .product {
+      scroll-margin-top: 2vw;
+    }
+
+    .product + .product {
+      margin-top: 5.65vw;
+      border-top: 1px solid var(--rule);
+      padding-top: 5.3vw;
+    }
+
+    .product-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1em;
+      margin-bottom: 1.8vw;
+    }
+
+    .product-heading h3 {
+      font-size: clamp(2.4rem, 4.3vw, 7rem);
+      line-height: 1.12;
+      letter-spacing: -.065em;
+      font-weight: 800;
+    }
+
+    .product-kind {
+      color: var(--pink);
+      font-size: var(--small);
+      line-height: 1.3;
+      text-align: right;
+    }
+
+    .product-shot {
+      width: 100%;
+      overflow: hidden;
+      display: block;
+      background: var(--white);
+    }
+
+    .product-shot img {
+      width: 100%;
+      aspect-ratio: 8 / 5;
+      object-fit: cover;
+    }
+
+    .product-info {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 2.2vw;
+      padding-top: 2vw;
+    }
+
+    .product-info p {
+      font-size: clamp(1rem, 1.45vw, 2.35rem);
+      line-height: 1.55;
+      letter-spacing: -.015em;
+      text-wrap: pretty;
+    }
+
+    .product-info .stack {
+      margin-top: 1em;
+      color: var(--muted);
+      font-size: var(--small);
+      line-height: 1.55;
+    }
+
+    .product-link {
+      min-height: max(52px, 4vw);
+      padding: .75em 1.05em;
+      background: var(--pink);
+      color: var(--ink);
+      border-color: var(--pink);
+      font-size: var(--small);
+      gap: 1.35em;
+      white-space: nowrap;
+    }
+
+    .product-link:hover {
+      background: var(--white);
+      border-color: var(--white);
+      box-shadow: .22em .22em 0 var(--pink);
+    }
+
+    .product-link:focus-visible {
+      outline-color: var(--pink);
+    }
+
+    /* About and selected client work */
+
+    .about {
+      background: var(--red);
+      padding: 6.8vw var(--edge);
+      display: grid;
+      grid-template-columns: 39% 54%;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .portrait {
+      width: 95%;
+      aspect-ratio: 1 / 1;
+      border: max(3px, .28vw) solid var(--ink);
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--pink);
+      position: relative;
+    }
+
+    .portrait > img, .portrait > svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-copy {
+      min-width: 0;
+    }
+
+    .about-kicker {
+      display: flex;
+      align-items: center;
+      gap: .65em;
+      font-weight: 800;
+      margin-bottom: 1em;
+      font-size: var(--small);
+      letter-spacing: -.015em;
+    }
+
+    .about-kicker svg {
+      width: 1.35em;
+      height: 1.35em;
+    }
+
+    .about-copy h2 {
+      font-size: 7.9vw;
+      line-height: 1.02;
+    }
+
+    .about-copy p {
+      font-size: clamp(1.1rem, 1.65vw, 2.65rem);
+      line-height: 1.48;
+      letter-spacing: -.025em;
+      margin-top: 1.5em;
+      max-width: 29em;
+    }
+
+    .email {
+      font-weight: 800;
+      font-size: clamp(1.25rem, 2.05vw, 3.3rem);
+      letter-spacing: -.045em;
+      gap: .55em;
+      margin-top: 1.1em;
+      border-bottom: var(--line) solid currentColor;
+      padding-bottom: .15em;
+    }
+
+    .email .icon, .client-link .icon, .footer-link .icon {
+      transition: transform .2s;
+    }
+
+    .email:hover .icon, .client-link:hover .icon {
+      transform: translate(.16em, -.16em);
+    }
+
+    .clients {
+      background: var(--pink);
+      display: grid;
+      grid-template-columns: 30% 63%;
+      justify-content: space-between;
+      align-items: start;
+      padding: 4.5vw var(--edge);
+    }
+
+    .clients h2 {
+      font-size: 4.05vw;
+      margin-top: .13em;
+    }
+
+    .client-list {
+      border-top: var(--line) solid var(--ink);
+    }
+
+    .client-list li {
+      border-bottom: var(--line) solid var(--ink);
+    }
+
+    .client-link {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 15% minmax(0, 1fr) auto;
+      gap: 1.6vw;
+      align-items: center;
+      font-size: clamp(1.15rem, 1.85vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.2;
+      padding-block: 1vw;
+    }
+
+    .client-link img {
+      width: 100%;
+      aspect-ratio: 8 / 5;
+      object-fit: cover;
+      border: 1px solid var(--ink);
+    }
+
+    .client-link:hover span {
+      text-decoration: underline;
+      text-underline-offset: .18em;
+    }
+
+    .footer {
+      padding: 2.8vw var(--edge);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2vw;
+      font-size: var(--small);
+    }
+
+    .footer .wordmark {
+      color: var(--pink);
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      gap: 2.7vw;
+    }
+
+    .footer-link {
+      gap: .4em;
+    }
+
+    .footer-link .icon {
+      width: 1.05em;
+      height: 1.05em;
+    }
+
+    .footer-link:hover .icon {
+      transform: translateY(-.2em);
+    }
+
+    .grant a {
+      justify-content: center;
+    }
+
+    .grant img {
+      display: block;
+      width: clamp(160px, 14vw, 355px);
+      height: auto;
+      max-height: 6vw;
+      object-fit: contain;
+    }
+
+    @media (max-width: 1050px) {
+      .hero {
+        grid-template-columns: 49% 51%;
+        padding-block: 4.4vw;
+      }
+
+      .hero-copy p {
+        font-size: 1.08rem;
+      }
+
+      .hero-heading {
+        padding-right: 1vw;
+      }
+
+      .hero-copy {
+        padding-top: 1.4vw;
+      }
+
+      .work, .clients {
+        grid-template-columns: 29% 66%;
+      }
+
+      .product-info {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
+      }
+
+      .product-link {
+        justify-self: start;
+      }
+
+      .product-heading {
+        margin-bottom: 1.5rem;
+      }
+
+      .server-note {
+        margin-top: 2rem;
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --edge: 5.15vw;
+      }
+
+      .masthead-inner {
+        min-height: 68px;
+        gap: .5rem;
+      }
+
+      .wordmark {
+        font-size: clamp(1.65rem, 6.9vw, 2.3rem);
+      }
+
+      .nav {
+        gap: clamp(.5rem, 2.7vw, 1.4rem);
+        font-size: 1rem;
+      }
+
+      .nav a {
+        gap: .18em;
+      }
+
+      .nav .icon {
+        width: .9em;
+        height: .9em;
+      }
+
+      .hero {
+        padding-top: clamp(20px, 5.8vw, 36px);
+        padding-bottom: clamp(32px, 8vw, 60px);
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+      }
+
+      .hero-heading {
+        grid-column: 1;
+        grid-row: 1;
+        width: min(100%, 520px);
+        padding: 0;
+      }
+
+      .waiter {
+        grid-column: 1;
+        grid-row: 2;
+        width: min(100%, 485px);
+        margin: .35rem 0 .65rem;
+      }
+
+      .lid-hint {
+        right: 0;
+        width: 26%;
+        font-size: clamp(1rem, 3.4vw, 1.15rem);
+      }
+
+      .hero-copy {
+        grid-column: 1;
+        grid-row: 3;
+        width: min(100%, 520px);
+        padding: 0;
+        text-align: center;
+      }
+
+      .hero-copy p {
+        font-size: clamp(1rem, 4.4vw, 1.3rem);
+        line-height: 1.42;
+        margin-inline: auto;
+        max-width: 28em;
+        text-wrap: balance;
+      }
+
+      .hero-action {
+        width: 100%;
+        margin-top: 1.15rem;
+        padding-inline: 1.25em;
+        font-size: 1.125rem;
+      }
+
+      .work {
+        padding-block: 3.8rem 4.3rem;
+        display: block;
+      }
+
+      .work-index {
+        position: static;
+        margin-bottom: 3rem;
+      }
+
+      .work-title {
+        font-size: clamp(4rem, 16vw, 7rem);
+      }
+
+      .index-nav {
+        display: none;
+      }
+
+      .server-note {
+        margin-top: 1.45rem;
+        display: flex;
+        align-items: flex-start;
+        gap: .85rem;
+        max-width: 36em;
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      .server-note svg {
+        width: 1.9rem;
+        margin: .25rem 0 0;
+        flex: none;
+      }
+
+      .product + .product {
+        margin-top: 3rem;
+        padding-top: 2.7rem;
+      }
+
+      .product-heading {
+        display: block;
+        margin-bottom: 1.25rem;
+      }
+
+      .product-heading h3 {
+        font-size: clamp(2.2rem, 9.5vw, 4rem);
+      }
+
+      .product-kind {
+        display: block;
+        margin-top: .5em;
+        text-align: left;
+      }
+
+      .product-info {
+        padding-top: 1.4rem;
+        gap: 1.4rem;
+      }
+
+      .product-info p {
+        font-size: 1.0625rem;
+      }
+
+      .product-link {
+        padding: .8em 1.15em;
+        font-size: 1.0625rem;
+        min-height: 54px;
+        gap: 2.2em;
+      }
+
+      .about {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2.3rem;
+        padding-block: 3.5rem;
+      }
+
+      .portrait {
+        width: min(78%, 360px);
+        align-self: center;
+      }
+
+      .about-copy h2 {
+        font-size: clamp(3.35rem, 12.9vw, 6rem);
+      }
+
+      .about-copy p {
+        margin-top: 1.25rem;
+        font-size: 1.125rem;
+      }
+
+      .email {
+        font-size: clamp(1.2rem, 5.5vw, 1.65rem);
+        margin-top: .9em;
+      }
+
+      .clients {
+        display: block;
+        padding-block: 3rem;
+      }
+
+      .clients h2 {
+        font-size: clamp(2.65rem, 10vw, 4rem);
+        margin: 0 0 1.6rem;
+      }
+
+      .client-link {
+        grid-template-columns: 23% minmax(0, 1fr) auto;
+        padding-block: 1rem;
+        gap: .85rem;
+        font-size: clamp(1.05rem, 4.6vw, 1.4rem);
+      }
+
+      .footer {
+        padding-block: 2.3rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        row-gap: 1.6rem;
+      }
+
+      .footer .wordmark {
+        font-size: 2.1rem;
+      }
+
+      .footer-nav {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        gap: .6rem;
+        padding-top: .9rem;
+        border-top: 1px solid var(--rule);
+      }
+
+      .grant img {
+        width: clamp(145px, 41vw, 200px);
+        max-height: 72px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .masthead-inner {
+        min-height: 64px;
+      }
+
+      .nav {
+        gap: .42rem;
+      }
+
+      .nav a {
+        letter-spacing: -.04em;
+      }
+
+      .wordmark {
+        font-size: 1.68rem;
+      }
+
+      .hero-copy p {
+        font-size: 1rem;
+      }
+
+      .lid-hint {
+        right: -.4%;
+      }
+    }
+
+    @media (max-width: 760px) and (max-height: 745px) {
+      .hero {
+        padding-top: 19px;
+        padding-bottom: 24px;
+      }
+
+      .hero-heading {
+        max-width: min(100%, 48vh);
+      }
+
+      .waiter {
+        width: min(100%, 43vh);
+        margin-block: .1rem .35rem;
+      }
+
+      .hero-action {
+        margin-top: .85rem;
+      }
+
+      .lid-hint {
+        right: -3%;
+        width: 29%;
+      }
+    }
+
+    @media (max-width: 760px) and (max-height: 635px) {
+      .hero-heading {
+        max-width: 390px;
+      }
+
+      .hero-copy {
+        grid-row: 2;
+        margin-top: .8rem;
+      }
+
+      .waiter {
+        grid-row: 3;
+        width: min(100%, 360px);
+        margin-top: 1.3rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <symbol id="arrow-up-right" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M5 5h14v14"/>
+      </symbol>
+      <symbol id="arrow-right" viewBox="0 0 24 24">
+        <path d="M3 12h18M13 4l8 8-8 8"/>
+      </symbol>
+      <symbol id="arrow-up" viewBox="0 0 24 24">
+        <path d="M12 21V3M4 11l8-8 8 8"/>
+      </symbol>
+      <symbol id="steam" viewBox="0 0 32 38">
+        <g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round">
+          <path d="M5 33C-2 22 14 18 8 8"/>
+          <path d="M15 30C7 19 25 14 18 3"/>
+          <path d="M25 29C19 21 32 17 28 10"/>
+        </g>
+      </symbol>
+      <symbol id="spark" viewBox="0 0 48 48">
+        <path fill="currentColor" d="M24 0C27 17 31 21 48 24 31 27 27 31 24 48 21 31 17 27 0 24 17 21 21 17 24 0Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="#top" aria-label="Wuevas home">
+        wuevas<svg aria-hidden="true"><use href="#steam"/></svg>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="/es/" lang="es" hreflang="es">Español<svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero pink" aria-labelledby="hero-title">
+      <h1 class="hero-heading" id="hero-title">
+        <span class="visually-hidden">Software à la carte</span>
+        <svg viewBox="0 0 610 334" aria-hidden="true" focusable="false">
+          <text x="0" y="135" font-size="150" textLength="600" lengthAdjust="spacingAndGlyphs" letter-spacing="-1.5">SOFTWARE</text>
+          <g transform="translate(0 298) skewX(-7)">
+            <text x="0" y="0" font-size="143" textLength="582" lengthAdjust="spacingAndGlyphs" letter-spacing="-1.5">À LA CARTE</text>
+          </g>
+          <path d="M240 317C339 305 470 305 591 311 599 311 602 317 594 319 480 317 354 320 250 330 238 331 229 322 240 317Z" fill="#ff5345"/>
+        </svg>
+      </h1>
+
+      <div class="hero-copy">
+        <p>I’m <strong>Jose Bonaguro.</strong> I build software in Tampa, including a tool that shows restaurants what each plate costs.</p>
+        <a class="action hero-action" href="/demo/costo-claro/">
+          Try Costo Claro
+          <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+        </a>
+      </div>
+
+      <button class="waiter" type="button" disabled aria-label="A smiling laptop in a chef’s hat carrying a covered tray" id="waiter">
+        <svg class="waiter-art" viewBox="0 0 760 660" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="shoe-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.5" fill="#1b151c"/>
+            </pattern>
+          </defs>
+          <g class="ink-drawing">
+            <!-- Ground and movement marks -->
+            <ellipse cx="317" cy="627" rx="234" ry="12" stroke="none"/>
+            <path d="M85 611h49M43 600h32M511 609h53" fill="none" stroke-width="4.5"/>
+            <g fill="none" stroke-width="5">
+              <path d="M24 260l48-8M45 279l29-5M16 461l33 8M12 480l19 4"/>
+              <path d="M405 94l16-27M420 106l26-12M388 88l3-19"/>
+            </g>
+            <g stroke="none">
+              <path d="M39 152C42 174 47 180 67 183 47 187 43 191 39 214 35 191 31 187 11 183 31 180 36 174 39 152Z"/>
+              <path d="M711 428C715 451 719 455 739 459 719 463 715 468 711 490 707 468 702 463 683 459 702 455 707 451 711 428Z"/>
+              <path d="M665 508C668 524 671 527 683 530 671 533 668 536 665 552 662 536 659 533 647 530 659 527 662 524 665 508Z"/>
+            </g>
+
+            <!-- Black rubber-hose legs -->
+            <g fill="none" stroke-width="34">
+              <path d="M259 451C234 543 186 553 119 493"/>
+              <path d="M319 454C337 537 384 559 455 528"/>
+            </g>
+
+            <!-- Rear sneaker -->
+            <g>
+              <path fill="#fff" d="M125 474C135 464 145 466 155 476L169 490C181 502 176 513 165 524L148 541 113 508Z"/>
+              <path fill="none" stroke-width="4" d="M134 481l21 23M145 476l20 22"/>
+              <path fill="#ff5345" d="M126 486C108 464 92 463 79 480 67 495 69 511 56 524L33 542C12 559 19 580 41 589 75 603 108 581 126 555L152 521C155 514 151 508 143 503Z"/>
+              <path fill="#fff" d="M91 489C76 491 65 511 62 523 87 523 101 537 102 560L118 546C119 518 107 500 91 489Z"/>
+              <path fill="#fff" d="M26 550C13 569 20 587 42 596 79 611 117 588 141 553L157 531 146 519C127 547 110 569 87 578 63 588 42 578 26 550Z"/>
+              <path fill="none" stroke-width="4" d="M33 575C68 604 114 579 136 546"/>
+              <path fill="none" stroke-width="5" d="M80 506l19 6M74 517l19 7"/>
+              <path fill="#1b151c" stroke="none" d="M105 483c7-6 15-3 20 3l13 15-9 9-15-17Z"/>
+            </g>
+
+            <!-- Forward sneaker -->
+            <g>
+              <path fill="#fff" d="M421 520C415 505 423 494 437 490L463 484C475 481 481 490 484 501L489 525 432 548Z"/>
+              <path fill="none" stroke-width="4" d="M436 500l8 28M448 496l9 28"/>
+              <path fill="#ff5345" d="M447 506C462 492 479 494 492 484L523 458C546 438 574 445 590 465 609 490 595 517 576 535L502 591C482 608 461 599 454 580L436 533C433 523 436 513 447 506Z"/>
+              <path fill="#fff" d="M519 462C546 466 562 488 563 516L584 504C601 493 598 472 585 458 566 439 540 445 519 462Z"/>
+              <path fill="#fff" d="M452 580C462 601 481 611 505 596L583 539C605 522 612 499 602 482L591 474C596 496 578 512 556 527L484 577C475 584 463 584 452 580Z"/>
+              <path fill="none" stroke-width="4" d="M482 594C515 577 568 535 586 523"/>
+              <path fill="none" stroke-width="7" d="M480 492l21 20M493 482l22 20M507 471l21 20"/>
+              <path fill="#1b151c" stroke="none" d="M453 533c12 10 31 9 48-2-14 23-30 29-42 23Z"/>
+              <path fill="url(#shoe-dots)" stroke="none" d="M536 462q32-10 45 18l-13 17q-12-22-32-35Z"/>
+            </g>
+
+            <!-- Arms behind the laptop -->
+            <path d="M150 292C93 269 36 305 58 365" stroke-width="31" fill="none"/>
+            <path d="M390 345C468 430 561 404 565 298" stroke-width="32" fill="none"/>
+
+            <!-- Serving glove -->
+            <g>
+              <path fill="#fff" d="M541 298C520 284 517 278 504 274L484 268C475 265 477 251 489 249L526 247 545 255C537 246 536 240 541 234 548 227 559 233 567 242L578 252 608 247C630 245 640 256 625 268L590 285C578 290 575 298 574 307L540 316Z"/>
+              <path fill="none" stroke-width="4.5" d="M539 254c13 5 19 13 19 22M562 266c13 2 20-3 30-8M516 254l-23-1M514 263l-23-2"/>
+              <path fill="#fff" d="M534 294C544 302 568 307 583 301 594 297 599 307 594 317 589 329 578 335 557 331 541 329 529 322 526 311 523 302 526 296 534 294Z"/>
+              <path fill="none" stroke-width="4" d="M542 313c11 6 25 8 35 6"/>
+            </g>
+
+            <!-- Laptop back and screen -->
+            <path fill="#ff5345" d="M100 202 341 169C359 166 374 176 379 195L420 380C423 392 414 402 401 405L168 436C151 439 138 430 134 414L84 232C81 217 87 205 100 202Z"/>
+            <path fill="none" stroke-width="4" d="M97 227l45 178q5 18 19 20"/>
+            <g transform="matrix(.9925 -.122 .198 .982 104 198)">
+              <rect width="276" height="225" rx="21" fill="#1b151c"/>
+              <rect x="13" y="13" width="250" height="198" rx="13" fill="#ffe4ef" stroke-width="4"/>
+              <path fill="none" stroke-width="4" d="M29 51V33q0-6 7-6h24M245 167v20q0 7-7 7h-23"/>
+              <circle cx="138" cy="7" r="2.4" fill="#fff" stroke="none"/>
+
+              <!-- Expression -->
+              <g stroke="none">
+                <path d="M93 47C75 47 65 65 65 91 65 116 77 133 93 133 109 133 119 115 119 96L99 87 119 79C116 59 107 47 93 47Z"/>
+                <path class="open-eye" d="M179 43C161 43 151 61 151 87 151 112 163 129 179 129 195 129 205 111 205 92L185 83 205 75C202 55 193 43 179 43Z"/>
+                <ellipse cx="53" cy="135" rx="17" ry="8.5" fill="#ff5345"/>
+                <ellipse cx="219" cy="128" rx="17" ry="8.5" fill="#ff5345"/>
+              </g>
+              <path class="wink" d="M153 94Q178 68 206 89" fill="none" stroke-width="10"/>
+              <path fill="none" d="M69 36Q85 23 101 30M161 26q16-9 31 2" stroke-width="5"/>
+              <path d="M83 142Q135 171 200 135C191 166 166 190 137 189 110 188 92 170 83 142Z" stroke-width="5"/>
+              <path d="M109 177C118 164 136 164 145 171 154 160 169 160 178 166 155 190 130 193 109 177Z" fill="#ff5345" stroke-width="3"/>
+              <path d="M75 147q1-10 11-12M195 127q10 0 13 11" fill="none" stroke-width="5"/>
+            </g>
+
+            <!-- Laptop keyboard and bright edge -->
+            <path fill="#ff5345" d="M148 418 420 384 498 422 502 436C501 444 494 451 481 453L234 485C222 487 212 482 204 477L150 439C144 434 143 425 148 418Z"/>
+            <path fill="#fff" d="M148 418 415 383Q422 382 430 386L494 417Q505 423 493 428L226 467Q218 468 211 463L148 425Q143 422 148 418Z"/>
+            <path fill="none" stroke-width="4" d="M226 468v12M465 439l20-3"/>
+            <g fill="#1b151c" stroke="none">
+              <path d="M176 421 413 392 453 411 210 443Z"/>
+              <path d="M283 442 363 431 381 440 301 452Z"/>
+            </g>
+            <g stroke="#fff" fill="none" stroke-width="2.7">
+              <path d="M188 429l240-30M198 436l242-31M203 418l35 21M228 415l36 20M253 412l36 20M278 408l36 20M303 405l36 20M328 402l36 19M353 399l36 19M378 396l36 19M403 393l36 19"/>
+            </g>
+            <path d="M313 444l47-6" fill="none" stroke="#fff" stroke-width="3"/>
+
+            <!-- The swinging glove -->
+            <g>
+              <path fill="#fff" d="M39 342C45 335 68 329 80 335 90 341 97 352 93 360L74 382 40 374C28 365 30 352 39 342Z"/>
+              <path fill="none" stroke-width="4" d="M44 355q11-11 30-9"/>
+              <path fill="#fff" d="M42 360C31 366 19 378 18 391 17 402 23 408 32 410 28 423 36 434 49 433 51 445 67 449 77 442 88 450 101 445 105 431 124 428 131 407 122 392L108 369C102 359 91 354 81 358L68 366C60 358 49 356 42 360Z"/>
+              <path fill="none" stroke-width="5" d="M32 410q1-11 12-20M49 433q-2-11 9-23M77 442q-4-11 6-23"/>
+              <path fill="#fff" stroke-width="5" d="M104 431Q90 432 88 418L85 406C83 396 77 394 66 398 56 402 47 397 48 388 49 380 62 369 76 365L90 361"/>
+              <path fill="none" stroke-width="4" d="M102 384q13 11 13 23"/>
+            </g>
+
+            <!-- Chef's toque -->
+            <g>
+              <path fill="#fff" d="M128 169C92 174 54 149 51 112 48 81 70 55 103 57 113 30 139 18 164 26 181 6 216 7 238 27 257 17 284 24 296 45 329 33 367 51 370 84 374 114 350 139 320 142L310 176 141 198Z"/>
+              <path fill="none" stroke-width="5" d="M103 57q-9 22 14 39M164 26q-12 14-9 32M238 27q16 13 14 33M296 45q-20 6-25 27M321 142q-15 1-27-9"/>
+              <path fill="#fff" d="M126 166Q215 134 317 136L332 172Q223 177 137 204Z"/>
+              <path fill="none" stroke-width="4" d="M144 187Q219 165 310 157M163 154q-11-22-8-44M209 144q-11-29-1-60M263 137q7-25 2-42"/>
+              <path fill="none" stroke-width="4" d="M76 105q-3 24 22 35M334 63q17 9 15 27"/>
+            </g>
+
+            <!-- Food underneath the dome -->
+            <g>
+              <path fill="#ff5345" d="M493 218H655V227Q650 243 630 243H515Q495 241 493 226Z" stroke-width="5"/>
+              <path fill="#1b151c" d="M488 207Q495 197 509 199H639Q656 199 660 210 664 220 651 224H500Q486 222 488 207Z" stroke-width="4"/>
+              <path fill="#ffbcda" d="M491 192 653 193 658 202 624 205 605 218 588 205 551 207 535 218 514 205 490 202Z" stroke-width="5"/>
+              <path fill="#fff" d="M492 184Q480 192 492 198 500 203 513 197 526 203 539 198 552 203 565 197 579 204 592 198 605 204 617 198 634 204 646 198 660 205 663 193 665 185 652 181Z" stroke-width="4.5"/>
+              <path fill="#ff5345" d="M493 185C495 160 526 148 574 148 618 148 649 160 654 185Z" stroke-width="5"/>
+              <g fill="none" stroke="#fff" stroke-width="4">
+                <path d="M527 166l5 3M548 158l5 3M573 169l5 2M593 158l5 2M616 168l5 3"/>
+              </g>
+              <g class="reveal-rays" stroke-width="5" fill="none">
+                <path d="M472 183l-17-10M474 200l-22 2M670 177l15-14M674 196l23-3M522 137l-5-12M568 132l2-16M609 137l7-12"/>
+              </g>
+            </g>
+
+            <!-- Moving cloche -->
+            <g class="lid">
+              <path fill="#fff" d="M564 142V131Q552 128 553 118Q554 108 575 108 596 108 598 118 599 129 587 131V142Z" stroke-width="6"/>
+              <path fill="#ffe4ef" d="M455 242C457 182 501 136 575 136 649 136 694 183 696 242Z"/>
+              <path fill="#fff" d="M477 226C485 184 520 153 565 151 530 162 506 189 500 226Z" stroke="none"/>
+              <path fill="#ffbcda" d="M663 226Q662 182 625 158 682 183 684 226Z" stroke="none"/>
+              <path fill="none" stroke-width="5" d="M485 198Q498 169 534 157M482 212l-2 7"/>
+              <path fill="#1b151c" stroke="none" d="M626 174Q629 189 643 191 629 194 626 209 623 194 609 191 623 188 626 174Z"/>
+              <path fill="#fff" d="M455 233H696Q704 233 704 242V247H446V242Q446 233 455 233Z" stroke-width="6"/>
+            </g>
+
+            <!-- Tray -->
+            <path fill="#fff" d="M437 245H716Q724 245 719 253L702 264Q698 267 689 267H463Q454 267 448 263L433 252Q429 245 437 245Z" stroke-width="6"/>
+            <path d="M452 255h242" fill="none" stroke-width="3.5"/>
+
+            <!-- Hand-drawn instruction -->
+            <g class="hint-arrow" fill="none" stroke-width="4.5">
+              <path d="M633 380C674 371 699 340 685 307 677 289 660 290 659 302 657 315 680 317 695 298L706 283"/>
+              <path d="M688 285l19-4-1 20"/>
+            </g>
+          </g>
+        </svg>
+        <span class="lid-hint" aria-hidden="true">
+          <span class="lift-label">Lift the lid</span>
+          <span class="cover-label">Cover it</span>
+        </span>
+      </button>
+      <span class="visually-hidden" id="tray-status" aria-live="polite"></span>
+    </section>
+
+    <section class="work dark" id="work" aria-labelledby="work-title">
+      <div class="work-index">
+        <h2 class="display work-title" id="work-title">Products</h2>
+        <nav class="index-nav" aria-label="Product index">
+          <a href="#costo-claro">
+            Costo Claro
+            <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+          </a>
+          <a href="#resumeya">
+            ResumeYa
+            <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+          </a>
+          <a href="#quoteflow">
+            QuoteFlow
+            <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+          </a>
+        </nav>
+        <div class="server-note">
+          <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M2 20h10L18 5l9 26 6-17 4 6h9"/>
+          </svg>
+          <p>Our server checks the products we run throughout the day and tests the ResumeYa checkout every morning.</p>
+        </div>
+      </div>
+
+      <div class="product-column">
+        <article class="product" id="costo-claro" aria-labelledby="costo-title">
+          <div class="product-heading">
+            <h3 id="costo-title">Costo Claro</h3>
+            <span class="product-kind">Restaurant costs</span>
+          </div>
+          <figure class="product-shot">
+            <img src="/img/projects/costo-claro.webp" width="1600" height="1000" alt="Costo Claro’s Spanish cost radar compares two prices for the same cheese and shows how the difference affects a quesadilla." loading="lazy" decoding="async">
+          </figure>
+          <div class="product-info">
+            <div>
+              <p>What does each plate really cost? Costo Claro shows restaurants the answer and asks when a price looks wrong. A restaurant client pays to use it. The app is in Spanish.</p>
+              <p class="stack">Cloudflare Pages · D1</p>
+            </div>
+            <a class="action product-link" href="/demo/costo-claro/" aria-label="Try the Costo Claro demo">
+              Try the demo
+              <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="product" id="resumeya" aria-labelledby="resume-title">
+          <div class="product-heading">
+            <h3 id="resume-title">ResumeYa</h3>
+            <span class="product-kind">English resumes</span>
+          </div>
+          <figure class="product-shot">
+            <img src="/img/projects/resumeya.webp" width="1200" height="750" alt="ResumeYa turns a room attendant’s Spanish description of her work into English resume bullet points." loading="lazy" decoding="async">
+          </figure>
+          <div class="product-info">
+            <div>
+              <p>A worker describes their experience in Spanish and gets an English resume for US jobs. They can preview it for free and pay to download it.</p>
+              <p class="stack">Firebase · Stripe · Gemini</p>
+            </div>
+            <a class="action product-link" href="https://resumeya.com">
+              Open ResumeYa
+              <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="product" id="quoteflow" aria-labelledby="quote-title">
+          <div class="product-heading">
+            <h3 id="quote-title">QuoteFlow</h3>
+            <span class="product-kind">Cleaning quotes</span>
+          </div>
+          <figure class="product-shot">
+            <img src="/img/projects/quoteflow.webp" width="1600" height="1000" alt="QuoteFlow shows a home cleaning quote, its draft status, and actions for following up and recording the outcome." loading="lazy" decoding="async">
+          </figure>
+          <div class="product-info">
+            <div>
+              <p>Cleaning companies can write a quote, email it to a customer, follow up and mark it won.</p>
+              <p class="stack">React · Cloudflare Workers · Supabase</p>
+            </div>
+            <a class="action product-link" href="/demo/quoteflow/" aria-label="Try the QuoteFlow demo">
+              Try the demo
+              <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <figure class="portrait">
+        <!-- Portrait slot. Replace the SVG with an image of Jose using the same container. -->
+        <svg viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+          <g class="ink-drawing" stroke-width="9">
+            <!-- A fork and a computer cable share one continuous line. -->
+            <path fill="none" stroke-width="17" d="M139 295C97 360 126 420 203 418 292 416 286 315 234 318 176 321 196 412 304 413 374 414 417 378 421 322"/>
+            <g transform="rotate(-23 144 234)">
+              <path d="M123 299V206Q80 199 80 156V74Q80 64 91 64T102 74V146Q102 161 114 161T126 146V66Q126 55 137 55T148 66V146Q148 161 160 161T172 146V74Q172 64 183 64T194 74V156Q194 199 151 206V299Z" fill="#fff"/>
+              <path d="M123 235H151V299H123Z" fill="#ff5345" stroke-width="7"/>
+              <path fill="none" stroke-width="4" d="M95 178q7 12 22 14"/>
+              <rect x="113" y="273" width="48" height="46" rx="15" fill="#1b151c"/>
+            </g>
+            <g transform="rotate(22 389 215)">
+              <path d="M365 108V62Q365 50 376 50T387 62V108M423 108V62Q423 50 434 50T445 62V108" fill="#fff"/>
+              <path fill="#fff" d="M345 105H465V155Q465 201 425 214V258H385V214Q345 201 345 155Z"/>
+              <rect x="335" y="95" width="140" height="28" rx="12" fill="#ff5345"/>
+              <path d="M377 231H433V270H377Z" fill="#1b151c"/>
+              <path fill="none" d="M405 270V326" stroke-width="17"/>
+              <g stroke="none">
+                <ellipse cx="382" cy="155" rx="7.5" ry="13"/>
+                <ellipse cx="427" cy="155" rx="7.5" ry="13"/>
+              </g>
+              <path fill="none" d="M385 180q20 17 40-1" stroke-width="6"/>
+            </g>
+            <path fill="none" d="M403 272Q425 284 421 322" stroke-width="17"/>
+            <g fill="#1b151c" stroke="none">
+              <path d="M254 68C260 109 269 119 307 126 269 133 260 143 254 184 247 143 239 133 201 126 239 119 247 109 254 68Z"/>
+              <path d="M61 263C65 287 70 293 93 297 70 301 65 307 61 331 57 307 52 301 29 297 52 293 57 287 61 263Z"/>
+              <path d="M341 280C345 304 350 310 371 314 350 318 345 324 341 348 337 324 332 318 311 314 332 310 337 304 341 280Z"/>
+            </g>
+            <g fill="none" stroke-width="6">
+              <path d="M214 229l-18 19 18 18M286 229l18 19-18 18M259 220l-17 55"/>
+              <path d="M286 73l10-20M305 88l21-11M198 461l-11 18M221 463l-1 21M246 460l8 17"/>
+            </g>
+          </g>
+        </svg>
+      </figure>
+
+      <div class="about-copy">
+        <div class="about-kicker">
+          <svg aria-hidden="true"><use href="#spark"/></svg>
+          Tampa, Florida
+        </div>
+        <h2 class="display" id="about-title">Jose<br>Bonaguro</h2>
+        <p>I spent about ten years running restaurant operations. I taught myself to write software, and now I build products like the ones you’ve seen here.</p>
+        <p>I work in English and Spanish.</p>
+        <a class="email" href="mailto:admin@wuevas.com">
+          admin@wuevas.com
+          <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="clients" aria-labelledby="clients-title">
+      <h2 class="display" id="clients-title">Client work</h2>
+      <ul class="client-list">
+        <li>
+          <a class="client-link" href="https://charliesbakerybistro.com">
+            <img src="/img/projects/charlies.webp" width="1200" height="750" alt="Charlie’s café homepage with a pancake breakfast." loading="lazy" decoding="async">
+            <span>Charlie’s Café &amp; Bistro</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="client-link" href="https://mrbudzlawncare.com">
+            <img src="/img/projects/mr-budz.webp" width="1200" height="750" alt="Mr. Bud’z homepage featuring a Tampa lawn." loading="lazy" decoding="async">
+            <span>Mr. Bud’z Lawn Care</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer dark">
+    <a class="wordmark" href="#top" aria-label="Wuevas home">
+      wuevas<svg aria-hidden="true"><use href="#steam"/></svg>
+    </a>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a class="footer-link" href="/es/" hreflang="es" lang="es">Español</a>
+      <a class="footer-link" href="/privacy.html">Privacy</a>
+      <a class="footer-link" href="#top">
+        Back to top
+        <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg>
+      </a>
+    </nav>
+    <div class="grant">
+      <a href="https://elevenlabs.io/startup-grants"><img src="https://eleven-public-cdn.elevenlabs.io/payloadcms/cy7rxce8uki-IIElevenLabsGrants%201.webp" alt="Supported by ElevenLabs Grants" loading="lazy"></a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const waiter = document.getElementById('waiter');
+      const status = document.getElementById('tray-status');
+
+      document.documentElement.classList.add('has-js');
+      waiter.disabled = false;
+      waiter.setAttribute('aria-label', 'Lift the serving lid');
+      waiter.setAttribute('aria-pressed', 'false');
+
+      waiter.addEventListener('click', () => {
+        const open = waiter.classList.toggle('is-open');
+        waiter.setAttribute('aria-pressed', String(open));
+        waiter.setAttribute('aria-label', open ? 'Cover the burger' : 'Lift the serving lid');
+        status.textContent = open
+          ? 'The lid lifts to reveal a burger. The laptop gives you a wink.'
+          : 'The serving lid is back on the tray.';
+      });
+
+      const links = Array.from(document.querySelectorAll('.index-nav a'));
+      const products = links.map(link => document.getElementById(link.hash.slice(1)));
+      const desktop = window.matchMedia('(min-width: 761px)');
+      let scheduled = false;
+      let current = -1;
+
+      function updateIndex() {
+        scheduled = false;
+        if (!desktop.matches) return;
+
+        const threshold = window.innerHeight * .36;
+        let active = 0;
+
+        products.forEach((product, index) => {
+          if (product.getBoundingClientRect().top <= threshold) active = index;
+        });
+
+        if (active === current) return;
+        current = active;
+
+        links.forEach((link, index) => {
+          if (index === active) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      function scheduleIndex() {
+        if (!scheduled) {
+          scheduled = true;
+          requestAnimationFrame(updateIndex);
+        }
+      }
+
+      window.addEventListener('scroll', scheduleIndex, { passive: true });
+      window.addEventListener('resize', scheduleIndex, { passive: true });
+      window.addEventListener('load', scheduleIndex);
+      updateIndex();
+    })();
+  </script>
+</body>
+</html>
