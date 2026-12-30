@@ -53,13 +53,14 @@ export async function onRequestPost({ request, env }) {
   if (from && new URL(from).host !== new URL(request.url).host) return json({ error: "origin" }, 403);
   let b; try { b = await request.json(); } catch { return json({ error: "json" }, 400); }
   const q = String(b?.q || "").replace(/\s+/g, " ").trim().slice(0, 300), last = JOBS.includes(b?.job) ? b.job : null;
+  const saved = (Array.isArray(b?.saved) ? b.saved : []).slice(0, 20).map(s => String(s).replace(/\s+/g, " ").slice(0, 160));
   if (!q) return json({ error: "empty" }, 400);
   if (!env.AI) return json({ error: "no-ai" }, 503);
   try {
-    const r = await env.AI.run(MODEL, { messages: [{ role: "system", content: SYS }, { role: "user", content: `${last ? `(The last job they asked about: ${last}. Use it only if this message continues it.)\n` : ""}Message: ${JSON.stringify(q)}` }], max_tokens: 90, temperature: 0, chat_template_kwargs: { enable_thinking: false } });
+    const r = await env.AI.run(MODEL, { messages: [{ role: "system", content: SYS }, { role: "user", content: `${last ? `(The last job they asked about: ${last}. Use it only if this message continues it.)\n` : ""}${saved.length ? `The owner already answered these questions (number: question):\n${saved.map((s, i) => `${i}: ${JSON.stringify(s)}`).join("\n")}\nIf the message asks the same thing as one of them, in any words or language, add "saved":number to the JSON. If not, "saved":null.\n` : ""}Message: ${JSON.stringify(q)}` }], max_tokens: 110, temperature: 0, chat_template_kwargs: { enable_thinking: false } });
     const text = typeof r?.response === "string" ? r.response : r?.response ? JSON.stringify(r.response) : r?.choices?.[0]?.message?.content || (r?.output || []).flatMap(o => o.content || []).map(c => c.text || "").join("") || "";
     const m = text.replace(/<think>[\s\S]*?<\/think>/g, "").match(/\{[\s\S]*\}/); if (!m) return json({ error: "parse" }, 502);
     const o = JSON.parse(m[0]), topics = (Array.isArray(o.topics) ? o.topics : [o.topics]).filter(t => Object.hasOwn(T, t)).slice(0, 2), sq = Number(o.sqft);
-    return json({ lang: o.lang === "es" ? "es" : "en", topics: topics.length ? topics : ["none"], job: JOBS.includes(o.job) ? o.job : null, sqft: sq > 0 && sq < 20000 ? Math.round(sq) : null });
+    return json({ saved: saved.length && Number.isInteger(o.saved) && o.saved >= 0 && o.saved < saved.length ? o.saved : null, lang: o.lang === "es" ? "es" : "en", topics: topics.length ? topics : ["none"], job: JOBS.includes(o.job) ? o.job : null, sqft: sq > 0 && sq < 20000 ? Math.round(sq) : null });
   } catch (e) { return json({ error: "ai" }, 502); }
 }
