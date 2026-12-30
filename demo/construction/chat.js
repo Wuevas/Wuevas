@@ -118,11 +118,13 @@ if(!left.length||left.length<2&&(sc.hi||sc.thanks)){if(sc.hi)return out('hi',A.h
 return out('none',A.none[l])}
 // The AI sorts the question (functions/api/ask.js); this writes the answer from the owner's text. If the AI is busy, think() above sorts it.
 const MAT={deck:['Decks come in treated pine or composite.','Las terrazas van en pino tratado o material compuesto.'],roof:['Roofs come in shingle or metal.','Los techos van en teja asfáltica o metal.'],kitchen:['Counters come in quartz, granite or butcher block.','Las encimeras van en cuarzo, granito o madera.'],bath:['You can buy your own tile and fixtures, and we install them.','Puedes comprar tus propios azulejos y accesorios, y los instalamos.']};
-function compose(o,text,ctx){const l=o.lang==='es'?1:0,n=norm(text),own=think(text,ctx,l);if(own.id==='own'||own.id==='danger')return own;
+function compose(o,text,ctx){const l=o.lang==='es'?1:0,n=norm(text),own=think(text,ctx,l);if(own.id==='danger')return own;if(o.saved!=null&&learned[o.saved])return{id:'own',l,txt:learned[o.saved].a,src:SRC.own[l],left:own.left,svc:ctx.svc};
 let ids=[...o.topics],job=o.job;const mk=(id,txt,src,x)=>({id,l,txt,src,left:own.left,svc:job||ctx.svc,...x});
 if(o.sqft&&job&&SV[job].sq&&!ids.includes('none'))return mk('size',say.size(job,o.sqft,l)+(ids.includes('time')?' '+say.svcTime(job,l):''),SRC.svc[l]);
 if(ids.includes('price')||ids.includes('time')){if(!job){if(own.id==='none')return mk('none',A.none[l]);job=!own.left.length&&ctx.svc||null;if(!job){ids=ids.filter(i=>i!=='price'&&i!=='time');if(!ids.length)return mk(o.topics[0],A[o.topics[0]][l],null,{ask:1})}}}
 if(ids[0]==='svcs'&&!job)return mk('svcs',A.svcs[l],null,{ask:1});if(ids[0]==='svcs')ids=['price','time'];if(ids[0]==='estimate'&&job&&ids.length<2)ids=['estimate','price'];
 const out=ids.map(i=>i==='price'?say.svcPrice(job,l):i==='time'?say.svcTime(job,l):i==='materials'&&MAT[job]?MAT[job][l]:i==='area'?(own.id==='area'?own.txt:fill(A.area[l],l)):fill(A[i][l],l));
 return mk(ids.join('+'),out.join(' '),/price|time/.test(ids[0])?SRC.svc[l]:SRC[ids[0]]?.[l])}
-if(typeof module!=='undefined')module.exports={compose,think,F,setLearned:x=>learned=x,norm,STOP};
+// The AI is down: keep only what the words settle by themselves (a named job, a saved answer, danger, a greeting). Anything else goes to the owner.
+function safe(r){const k=r.id.split('+').map(i=>i.split(':')[0]);return r.ask||k.every(i=>['price','time','size','svc'].includes(i))||['own','danger','hi','thanks','none'].includes(r.id)?r:{...r,id:'none',txt:A.none[r.l],src:null}}
+if(typeof module!=='undefined')module.exports={safe,compose,think,F,setLearned:x=>learned=x,norm,STOP};
