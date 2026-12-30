@@ -29,10 +29,6 @@ T = {
     dict(name="Charlie’s Café & Bistro", text="Restaurant with two locations in Ecuador. Menu for each location and table requests by WhatsApp.", img="charlies", url="https://charliesbakerybistro.com", alt="Charlie’s home page with pancakes and bacon"),
     dict(name="Mr. Bud’z Lawn Care", text="Lawn care in Tampa. Before and after photos, and a form for a free estimate.", img="mr-budz", url="https://mrbudzlawncare.com", alt="Mr. Bud’z home page with a mower on a Tampa lawn"),
   ], visit="Visit the site",
-  h_fix="We also fix websites you already have", fix="This was our own home page until December 30, 2026. It listed 15 services and showed a dashboard that didn’t exist. Nobody could tell what we had made.",
-  before="Before", after="After", before_alt="The old Wuevas home page: dark blue, a large slogan and an invented dashboard", after_alt="The new Wuevas home page: real products on screen and a button to open them",
-  h_did="What we changed", did=["Real products replaced the slogans, and visitors can open them.", "One clear button replaced five competing ones.", "Text went from general claims to things you can check.", "It now works in English and Spanish."],
-  fix_cta="Send us your website", fix_note="We look at it and tell you what we would change first.", fix_subject="Look at my website",
   h_behind="After launch, we keep watching", behind="Our server checks the products and sites we run through the day, and tests the ResumeYa checkout every morning. When something breaks, it alerts us.",
   h_about="Who builds this", about=["I’m Jose Bonaguro. I have spent about ten years running restaurant operations, and I taught myself to write software.",
     "I plan, build and run what you see on this page. I work in English and Spanish, and I answer every message myself."],
@@ -61,10 +57,6 @@ T = {
     dict(name="Charlie’s Café & Bistro", text="Restaurante con dos locales en Ecuador. Menú de cada local y reservas por WhatsApp.", img="charlies", url="https://charliesbakerybistro.com", alt="Página de Charlie’s con pancakes y tocino"),
     dict(name="Mr. Bud’z Lawn Care", text="Cuidado de césped en Tampa. Fotos de antes y después, y un formulario para pedir un estimado gratis.", img="mr-budz", url="https://mrbudzlawncare.com", alt="Página de Mr. Bud’z con una podadora en un jardín de Tampa"),
   ], visit="Ver el sitio",
-  h_fix="También arreglamos el sitio que ya tienes", fix="Esta fue nuestra propia página hasta el 30 de diciembre de 2026. Tenía 15 servicios en una lista y un panel que no existía. Nadie podía saber qué habíamos hecho.",
-  before="Antes", after="Después", before_alt="La página anterior de Wuevas: azul oscuro, un eslogan grande y un panel inventado", after_alt="La página nueva de Wuevas: productos reales en pantalla y un botón para abrirlos",
-  h_did="Qué cambiamos", did=["Los eslóganes salieron y entraron productos reales que se pueden abrir.", "Un botón claro reemplazó a cinco que competían.", "El texto pasó de promesas generales a cosas que puedes comprobar.", "Ahora funciona en español y en inglés."],
-  fix_cta="Mándanos tu página", fix_note="La revisamos y te decimos qué cambiaríamos primero.", fix_subject="Revisen mi página",
   h_behind="Después de publicar, seguimos pendientes", behind="Nuestro servidor revisa durante el día los productos y sitios que manejamos, y prueba el pago de ResumeYa cada mañana. Si algo falla, nos avisa.",
   h_about="Quién hace esto", about=["Soy Jose Bonaguro. Llevo unos diez años dirigiendo operaciones de restaurantes, y aprendí a programar por mi cuenta.",
     "Yo planeo, construyo y mantengo lo que ves en esta página. Trabajo en español y en inglés, y contesto cada mensaje yo mismo."],
@@ -104,10 +96,6 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:20px 0 24px;f
 .sites{padding:72px 0}.pair{display:grid;gap:48px;margin-top:32px}.pair h3{margin:20px 0 6px;font-size:24px}.pair p{color:var(--muted)}
 .duo{border-top:1px solid var(--line);padding:56px 0 72px;display:grid;gap:48px}.duo h2{font-size:28px;margin-bottom:14px}.duo p+p{margin-top:14px}
 
-.fix{border-top:1px solid var(--line);padding:72px 0}.fix .intro{display:grid;gap:14px;margin-bottom:32px}.fix .intro p{color:var(--muted)}
-.ba{display:grid;gap:24px}.ba figure{margin:0}.ba figcaption{font:700 20px/1.3 Bitter,serif;margin-bottom:10px}
-.did{display:grid;gap:24px;margin-top:40px}.did h3{font-size:24px;margin-bottom:14px}.did ul{margin:0;padding:0;list-style:none;display:grid;gap:0}.did li{padding:12px 0;border-top:1px solid var(--line)}
-.did .send p{color:var(--muted);margin-top:10px}
 .contact{background:var(--cream);border-top:1px solid var(--line);padding:64px 0}.contact .wrap{display:grid;gap:20px}
 .mail{font-weight:700;word-break:break-word;display:inline-flex;align-items:center;min-height:48px}
 footer{padding:28px 0 36px;font-size:16px;background:var(--forest);color:var(--cream)}footer img{width:220px}footer .wrap{display:flex;flex-wrap:wrap;gap:0 28px;align-items:center}footer a,footer span{display:inline-flex;align-items:center;min-height:48px}
@@ -116,9 +104,7 @@ footer{padding:28px 0 36px;font-size:16px;background:var(--forest);color:var(--c
  body{font-size:clamp(18px,.55vw + 11.5px,24px)}.sub{font-size:1.1em}.kind,dl{font-size:.9em}
  .hero{grid-template-columns:5fr 8fr;gap:4vw;align-items:center;padding:24px 0 88px}h1{font-size:clamp(50px,4.4vw,96px)}h2{font-size:clamp(38px,2.9vw,64px)}h3{font-size:clamp(30px,2.2vw,46px)}
  .item{grid-template-columns:8fr 5fr;gap:4vw;align-items:center}.item:nth-of-type(even) .body{order:-1}.item:nth-of-type(even){grid-template-columns:5fr 8fr}
- .pair{gap:4vw}.pair h3,.did h3{font-size:1.4em}
- .fix .intro{grid-template-columns:1fr 1fr;gap:4vw;align-items:end}.ba{grid-template-columns:1fr 1fr;gap:4vw}
- .did{grid-template-columns:8fr 5fr;gap:4vw;align-items:start}.did ul{grid-template-columns:1fr 1fr;column-gap:3vw}
+ .pair{gap:4vw}.pair h3{font-size:1.4em}
  .duo{grid-template-columns:1fr 1fr;gap:4vw}.duo h2{font-size:1.6em}
  .contact .wrap{grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
 }
@@ -131,7 +117,6 @@ def pic(name, alt, eager=False, w=1600, h=1000, cls="screen"):
 def page(code):
     t = T[code]; path = "/" if code == "en" else "/es/"
     mail = f'mailto:admin@wuevas.com?subject={t["subject"].replace(" ", "%20")}'
-    fixmail = f'mailto:admin@wuevas.com?subject={t["fix_subject"].replace(" ", "%20")}'
     items = ""
     for p in t["products"]:
         links = "".join(f'<a class="{"btn" if main else "txt"}" href="{u}">{e(l)}</a>' for l, u, main in p["links"])
@@ -153,9 +138,6 @@ def page(code):
 <section class="band" id="projects"><div class="wrap"><h2>{e(t["h_products"])}</h2>
 {items}</div></section>
 <div class="wrap"><section class="sites"><h2>{e(t["h_sites"])}</h2><div class="pair">{sites}</div></section>
-<section class="fix" id="fix"><div class="intro"><h2>{e(t["h_fix"])}</h2><p>{e(t["fix"])}</p></div>
-<div class="ba"><figure><figcaption>{e(t["before"])}</figcaption>{pic("before-wuevas", t["before_alt"], w=1264, h=790)}</figure><figure><figcaption>{e(t["after"])}</figcaption>{pic("after-wuevas", t["after_alt"], w=1600, h=1000)}</figure></div>
-<div class="did"><div><h3>{e(t["h_did"])}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in t["did"])}</ul></div><div class="send"><a class="btn" href="{fixmail}">{e(t["fix_cta"])}</a><p>{e(t["fix_note"])}</p></div></div></section>
 <div class="duo"><section id="about"><h2>{e(t["h_about"])}</h2>{"".join(f"<p>{e(x)}</p>" for x in t["about"])}</section><section><h2>{e(t["h_behind"])}</h2><p>{e(t["behind"])}</p></section></div></div>
 <section class="contact" id="contact"><div class="wrap"><div><h2>{e(t["h_contact"])}</h2></div><div><p>{e(t["contact"])}</p><div class="act" style="margin-top:20px"><a class="btn" href="{mail}">{e(t["mail"])}</a><a class="mail" href="{mail}">admin@wuevas.com</a></div></div></div></section></main>
 <footer><div class="wrap"><span>{e(t["foot"])}</span><a href="https://tampabizsolutions.com/">{e(t["foot_local"])}</a><a href="/privacy.html">{e(t["foot_priv"])}</a><a href="https://elevenlabs.io/startup-grants"><img src="https://eleven-public-cdn.elevenlabs.io/payloadcms/cy7rxce8uki-IIElevenLabsGrants%201.webp" alt="{e(t["foot_grant"])}" loading="lazy"></a></div></footer>
