@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tía Nena Catering (demo by Wuevas)</title>
+<meta name="description" content="A demo of a catering website that takes orders, holds the date and writes the kitchen's prep list. The business is invented.">
+<link rel="preload" href="f/sansita-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Sansita;font-weight:800;src:url(f/sansita-latin-800-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Sansita;font-weight:700;src:url(f/sansita-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Asap;font-weight:400;src:url(f/asap-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Asap;font-weight:600;src:url(f/asap-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Marker;src:url(f/permanent-marker-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--cloth:#a90f4b;--cloth2:#8d0a3d;--ink:#2b1230;--steel:#e4eaed;--line:#a9b6bd;--mango:#ffb52e;--leaf:#1f6b4a;--soft:#5b4a60;--pad:clamp(18px,4vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.5 Asap,Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:Sansita,Georgia,serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.demo{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:10px var(--pad);font-size:16px}
+.demo :focus-visible{outline-color:var(--mango)}
+.switch{display:flex;border:2px solid #fff;border-radius:8px;overflow:hidden}
+.switch button{border:0;background:none;color:#fff;min-height:44px;padding:0 16px;font-weight:600}
+.switch button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.badge{display:inline-block;min-width:1.5em;padding:0 .4em;border-radius:1em;background:var(--mango);color:var(--ink);text-align:center;margin-left:.4em}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--pad)}
+.name{font:800 clamp(25px,2.3vw,36px)/1 Sansita,serif;color:var(--cloth)}
+.name small{display:block;font:400 16px/1.3 Asap,sans-serif;color:var(--soft);margin-top:4px}
+.plain{border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:48px;padding:0 4px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:start}
+.build{padding:clamp(14px,2vw,34px) clamp(20px,3.4vw,60px) 56px var(--pad)}
+h1{font-size:clamp(38px,4.5vw,76px);letter-spacing:-.015em}
+.guests{display:flex;align-items:center;gap:20px;margin:22px 0 6px}
+.guests output{font:800 clamp(56px,6vw,100px)/.9 Sansita,serif;color:var(--cloth);min-width:1.75em;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;min-width:0;height:48px;accent-color:var(--cloth)}
+.hint{color:var(--soft)}
+h2{font-size:clamp(26px,2.3vw,38px);margin:36px 0 12px}
+h3{font-size:22px;font-weight:700}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+legend{font-weight:600;padding:0;margin-bottom:8px}
+.dish{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;min-height:52px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.dish:last-child{border-bottom:1px solid var(--line)}
+.dish input{width:24px;height:24px;margin:0;accent-color:var(--cloth)}
+.dish b{font-weight:600}.dish span span{display:block;color:var(--soft);font-size:16px;line-height:1.35}
+.dish em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.table{background:#f6cdda;background-image:linear-gradient(90deg,rgb(169 15 75/.42) 50%,transparent 50%),linear-gradient(rgb(169 15 75/.42) 50%,transparent 50%);background-size:56px 56px}
+.stick{position:sticky;top:0;height:calc(100vh - 158px);min-height:470px;padding:clamp(12px,1.6vw,26px);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#tb{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#tb>svg{width:100%;height:100%;display:block}
+.tray{animation:drop .34s cubic-bezier(.2,1.4,.4,1)}
+@keyframes drop{from{transform:translateY(-26px) scale(1.12);opacity:0}}
+.sum{background:#fff;color:var(--ink);padding:16px 18px;border-radius:4px;display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:end}
+.sum strong{font:800 40px/1 Sansita,serif;font-variant-numeric:tabular-nums;text-align:right}
+.sum .go{grid-column:1/-1;margin-top:10px}
+.go{border:0;border-radius:8px;background:var(--mango);color:var(--ink);font-weight:600;font-size:19px;min-height:56px;padding:10px 22px;width:100%;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.go:hover{background:#ffc557}
+.rest{padding:clamp(40px,5vw,80px) var(--pad);background:var(--steel);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px)}
+.rest h2{margin-top:0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.cal i{font-style:normal;text-align:center;font-weight:600}
+.day{min-height:66px;border:2px solid var(--ink);border-radius:6px;background:#fff;padding:5px 2px;line-height:1.2;text-align:center;font-weight:600;font-size:18px}
+.day small{display:block;font-size:16px;font-weight:400}
+.day:disabled{border-color:var(--line);background:none;color:#5e6b72;cursor:not-allowed}
+.day[aria-pressed=true]{background:var(--cloth);border-color:var(--cloth);color:#fff}
+.day:not(:disabled):hover{box-shadow:0 0 0 2px var(--mango)}
+label.f{display:block;font-weight:600;margin-bottom:14px}
+.f input,.f select{display:block;width:100%;min-height:50px;margin-top:5px;border:2px solid var(--ink);border-radius:6px;background:#fff;padding:8px 12px;font-weight:400}
+.f [aria-invalid=true]{border-color:var(--cloth);box-shadow:0 0 0 2px var(--cloth)}
+.err{color:var(--cloth);font-weight:600;min-height:1.5em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.bill{border-top:2px solid var(--ink);margin:6px 0 16px;padding-top:10px}
+.bill div{display:flex;justify-content:space-between;gap:16px;padding:3px 0;font-variant-numeric:tabular-nums}
+.bill .t{font-weight:600;font-size:20px}
+.done{padding:clamp(40px,7vw,110px) var(--pad);max-width:980px}
+.done h1{color:var(--cloth)}.done p{margin:18px 0;font-size:20px;max-width:34em}
+.done ul{padding-left:1.1em;font-size:18px}.done .go{width:auto;display:inline-flex;margin-top:12px}
+/* owner */
+.owner{background:var(--steel);min-height:100vh;padding:clamp(22px,3vw,48px) var(--pad) 80px}
+.owner h1{font-size:clamp(32px,3.2vw,52px)}
+.nums{display:flex;flex-wrap:wrap;gap:12px 44px;margin:18px 0 28px}
+.nums div{font-size:17px}.nums b{display:block;font:800 34px/1.1 Sansita,serif;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:start}
+.cols h2{margin-top:0}
+.ticket{background:#fff;padding:16px 18px 14px;margin-bottom:16px;border-top:10px solid var(--line)}
+.ticket.new{border-color:var(--mango)}.ticket.ok{border-color:var(--leaf)}
+.ticket .r{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ticket .r b{font:700 23px/1.2 Sansita,serif}
+.ticket ul{margin:8px 0;padding:0;list-style:none;columns:2;column-gap:24px}
+.ticket li{break-inside:avoid;padding:2px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:6px;min-height:48px;padding:0 18px;font-weight:600}
+.btn.y{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.days{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 10px}
+.days button{flex:none;border:2px solid var(--ink);border-radius:6px;background:#fff;min-height:48px;padding:0 14px;font-weight:600}
+.days button[aria-pressed=true]{background:var(--ink);color:#fff}
+.prep{background:#fff;padding:18px 20px}
+.prep table{width:100%;border-collapse:collapse}.prep td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.prep td:last-child{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{height:14px;background:var(--steel);border-radius:3px;margin:6px 0 16px;overflow:hidden}.cap i{display:block;height:100%;background:var(--cloth)}
+.bar{display:none}
+@media(max-width:860px){
+.top,.rest,.cols{grid-template-columns:minmax(0,1fr)}
+.table{order:-1}.stick{position:static;height:auto;min-height:0}#tb>svg{height:auto}.sum{display:none}
+.top{display:flex;flex-direction:column}.build{order:-2;padding:6px var(--pad) 26px;width:100%}.build.food{order:0}.table{width:100%}
+.bar{display:flex;position:sticky;bottom:0;background:#fff;border-top:3px solid var(--ink);padding:8px var(--pad);gap:14px;align-items:center;justify-content:space-between;z-index:5}
+.bar strong{font:800 28px/1 Sansita,serif}.bar .go{width:auto;min-height:48px;font-size:17px}
+.two{grid-template-columns:1fr}.ticket ul{columns:1}.cal{gap:4px}.day{min-height:60px}.day small{font-size:14px}
+}
+@media(min-width:861px){.top{grid-template-areas:"a t" "b t"}.build{grid-area:a;padding-bottom:0}.build.food{grid-area:b;padding-top:0;padding-bottom:56px}.table{grid-area:t;align-self:stretch}}
+@media(prefers-reduced-motion:reduce){.tray{animation:none}html{scroll-behavior:auto}}
+@media print{.demo,.owner>*:not(.cols),.cols>*:first-child,.days,.btn{display:none!important}.owner{background:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="demo"><span id="note"></span><div class="switch" role="group"><button id="vc" type="button"></button><button id="vo" type="button"></button></div></div>
+<div id="app"></div>
+<script>
+'use strict';
+const L={
+en:{note:'Demo. Tía Nena is an invented business; no order or payment is sent.',vc:'Customer’s screen',vo:'Owner’s screen',tag:'Catering in Tampa',other:'Español',
+h1:'How many people are you feeding?',guests:'Guests',hint:'From 15 to 150. We plan one main, two sides and one dessert per person.',food:'Choose the food',main:'Mains',side:'Sides',sweet:'Desserts',tray:'a tray',feeds:'a tray feeds 10',
+total:'Food total',pp:'per person',trays:'trays',pick:'Choose a day',pickHint:'Our kitchen takes 180 guests a day. Days without enough room for your group are closed.',left:'left',full:'Full',soon:'Too soon',shut:'Closed',
+where:'Where does it go?',name:'Your name',contact:'Phone or email',zip:'ZIP code',addr:'Address',time:'What time do you eat?',serve:'Service',drop:'Drop-off, ready to serve',staff:'With 2 servers for 3 hours (+$240)',
+bFood:'Food',bDel:'Delivery',bStaff:'Servers',bTax:'Tax (example, 7.5%)',bTotal:'Total',bDep:'Deposit today (30%)',pay:d=>`Hold my date with a ${d} deposit`,see:'Choose a day',
+e:{day:'Choose a day first.',dish:'Choose at least one main dish.',name:'Write your name.',contact:'Write a phone or an email so we can confirm.',zip:'We deliver to ZIP codes that start with 335, 336, 337 or 346.',addr:'Write the address.'},
+okH:n=>`${n}, your date is held.`,okP:(d,g)=>`${g} guests on ${d}. In the real site the deposit goes through Stripe here. This is a demo, so no card is asked for.`,okL:['The customer gets a confirmation by email or text.','Three days before, the site asks for the balance.','The order is already in the kitchen’s list.'],okB:'See it on the owner’s screen',again:'Start another order',
+oH:'Hello, Nena',n1:'to answer',n2:'guests this week',n3:'booked this week',n4:'deposits received',orders:'Orders',isNew:'New',yes:'Accept',no:'Decline',ok:'Accepted',cost:'Food cost',bal:'Balance',prep:'Prep list',prepHint:'Adds up every order of the day.',print:'Print the prep list',room:(a,b)=>`${a} of ${b} guests booked`,none:'No orders on this day.',at:'at',dep:'Deposit',with:'With servers',dropS:'Drop-off',invented:'Recipes and costs are invented for the demo.'},
+es:{note:'Demo. Tía Nena es un negocio inventado; no se envía ningún pedido ni pago.',vc:'Pantalla del cliente',vo:'Pantalla del dueño',tag:'Catering en Tampa',other:'English',
+h1:'¿Para cuántas personas es?',guests:'Personas',hint:'De 15 a 150. Calculamos un plato fuerte, dos acompañantes y un postre por persona.',food:'Escoge la comida',main:'Platos fuertes',side:'Acompañantes',sweet:'Postres',tray:'la bandeja',feeds:'una bandeja alcanza para 10',
+total:'Total de comida',pp:'por persona',trays:'bandejas',pick:'Escoge el día',pickHint:'La cocina acepta 180 personas al día. Los días sin espacio para tu grupo aparecen cerrados.',left:'libres',full:'Lleno',soon:'Muy pronto',shut:'Cerrado',
+where:'¿A dónde lo llevamos?',name:'Tu nombre',contact:'Teléfono o correo',zip:'Código postal (ZIP)',addr:'Dirección',time:'¿A qué hora van a comer?',serve:'Servicio',drop:'Entrega, listo para servir',staff:'Con 2 meseros por 3 horas (+$240)',
+bFood:'Comida',bDel:'Entrega',bStaff:'Meseros',bTax:'Impuesto (ejemplo, 7.5%)',bTotal:'Total',bDep:'Depósito hoy (30%)',pay:d=>`Apartar mi fecha con ${d}`,see:'Escoger el día',
+e:{day:'Primero escoge un día.',dish:'Escoge al menos un plato fuerte.',name:'Escribe tu nombre.',contact:'Escribe un teléfono o un correo para confirmarte.',zip:'Llevamos a códigos que empiezan con 335, 336, 337 o 346.',addr:'Escribe la dirección.'},
+okH:n=>`${n}, tu fecha está apartada.`,okP:(d,g)=>`${g} personas el ${d}. En la página real el depósito se cobra aquí con Stripe. Esto es un demo, así que no se pide tarjeta.`,okL:['El cliente recibe la confirmación por correo o mensaje.','Tres días antes, la página le pide el resto.','El pedido ya está en la lista de la cocina.'],okB:'Verlo en la pantalla del dueño',again:'Hacer otro pedido',
+oH:'Hola, Nena',n1:'por contestar',n2:'personas esta semana',n3:'vendido esta semana',n4:'depósitos recibidos',orders:'Pedidos',isNew:'Nuevo',yes:'Aceptar',no:'Rechazar',ok:'Aceptado',cost:'Costo de comida',bal:'Falta por cobrar',prep:'Lista de preparación',prepHint:'Suma todos los pedidos del día.',print:'Imprimir la lista',room:(a,b)=>`${a} de ${b} personas`,none:'No hay pedidos este día.',at:'a las',dep:'Depósito',with:'Con meseros',dropS:'Entrega',invented:'Las recetas y los costos son inventados para el demo.'}};
+// id, group, price, cost, look, colors, names, descriptions, recipe per tray [ingredient en, es, qty, unit]
+const M=[
+['lechon','main',58,18,'shred','#b5673a','#7c3b1b',['Roast pork','Lechón asado'],['Slow-roasted, with garlic mojo','Asado lento, con mojo de ajo'],[['Pork shoulder, raw','Paleta de cerdo, cruda',5.5,'lb'],['Mojo','Mojo',.5,'qt']]],
+['pollo','main',49,14,'chunk','#dc8f33','#9c5313',['Mojo chicken','Pollo al mojo'],['Thighs with sour orange','Muslos con naranja agria'],[['Chicken thighs, raw','Muslos de pollo, crudos',6,'lb'],['Mojo','Mojo',.5,'qt']]],
+['ropa','main',66,25,'shred','#a53a1c','#661d0c',['Ropa vieja','Ropa vieja'],['Shredded beef, peppers and tomato','Res deshebrada, pimientos y tomate'],[['Flank steak, raw','Falda de res, cruda',5,'lb'],['Peppers and onion','Pimiento y cebolla',2,'lb']]],
+['garb','main',39,8,'chunk','#dcae4e','#b5531c',['Chickpeas and pumpkin','Garbanzos con calabaza'],['No meat, no dairy','Sin carne ni lácteos'],[['Chickpeas, dry','Garbanzos secos',2,'lb'],['Pumpkin','Calabaza',4,'lb']]],
+['moro','side',26,5,'grain','#5b3a3a','#d9c1a4',['Moro rice','Arroz moro'],['Rice cooked with black beans','Arroz cocinado con frijol negro'],[['Rice','Arroz',2,'lb'],['Black beans, dry','Frijol negro seco',.8,'lb']]],
+['maduro','side',28,8,'slice','#c97a16','#6f3206',['Sweet plantains','Maduros'],['Fried until the edges darken','Fritos hasta dorar los bordes'],[['Ripe plantains','Plátanos maduros',9,'']]],
+['yuca','side',27,8,'slice','#f3e6b8','#c5ab62',['Yuca with garlic','Yuca con mojo'],['Boiled, with hot garlic oil','Hervida, con aceite de ajo caliente'],[['Yuca','Yuca',5,'lb'],['Mojo','Mojo',.5,'qt']]],
+['ensalada','side',24,7,'leaf','#5fa14a','#2f6b2e',['Avocado salad','Ensalada de aguacate'],['Romaine, tomato, red onion','Lechuga, tomate, cebolla morada'],[['Romaine','Lechuga romana',3,'lb'],['Avocados','Aguacates',5,'']]],
+['guava','sweet',22,7,'square','#e0a14f','#b01d3e',['Guava pastries','Pastelitos de guayaba'],['Ten to a tray, baked that morning','Diez por bandeja, horneados esa mañana'],[['Puff pastry','Masa de hojaldre',1.2,'lb'],['Guava paste','Pasta de guayaba',.8,'lb']]],
+['flan','sweet',30,8,'round','#e9b552','#7a3c08',['Coconut flan','Flan de coco'],['Ten slices','Diez porciones'],[['Eggs','Huevos',10,''],['Coconut milk','Leche de coco',1,'qt']]]
+].map(([id,g,price,cost,look,c1,c2,n,d,r])=>({id,g,price,cost,look,c1,c2,n,d,r}));
+const by=Object.fromEntries(M.map(m=>[m.id,m])),CAP=180,$=s=>document.querySelector(s),usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+let lang=/^es/i.test(navigator.language)?'es':'en';if(/[?&]lang=(en|es)/.test(location.search))lang=RegExp.$1;
+let view='c',S={guests:40,dishes:['lechon','moro','maduro','guava'],day:null,staff:false,f:{name:'',contact:'',zip:'',addr:'',time:'18:00'}},done=null,prepDay=null;
+const T=()=>L[lang],li=()=>lang==='es'?1:0;
+const D0=new Date();D0.setHours(0,0,0,0);const add=n=>{const d=new Date(D0);d.setDate(d.getDate()+n);return d},key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),from=k=>new Date(k+'T00:00:00');
+const open=n=>{let d=add(n);if(d.getDay()===0)d=add(n+1);return key(d)};
+const fmt=(k,o)=>from(k).toLocaleDateString(lang==='es'?'es-US':'en-US',o||{weekday:'long',month:'long',day:'numeric'});
+const hour=t=>{const[h,m]=t.split(':');return(h%12||12)+':'+m+(h<12?' AM':' PM')};
+function plan(guests,dishes){const o={};for(const g of['main','side','sweet']){const c=dishes.filter(i=>by[i].g===g),need=guests/10*(g==='side'?Math.min(2,c.length):1);c.forEach(i=>o[i]=Math.max(1,Math.ceil(need/c.length-1e-9)))}return o}
+function price(o){const p=plan(o.guests,o.dishes);let food=0,cost=0,n=0;for(const i in p){food+=p[i]*by[i].price;cost+=p[i]*by[i].cost;n+=p[i]}const del=/^336/.test(o.zip||'336')?25:45,staff=o.staff?240:0,tax=(food+del+staff)*.075,total=food+del+staff+tax;return{p,food,cost,n,del,staff,tax,total,dep:total*.3}}
+let orders=[
+{id:1,name:'Marisol V.',guests:60,dishes:['lechon','pollo','moro','ensalada','flan'],day:open(3),zip:'33607',time:'12:00',staff:false,st:'ok'},
+{id:2,name:'Bay Dental Group',guests:35,dishes:['pollo','moro','ensalada'],day:open(3),zip:'33609',time:'12:30',staff:false,st:'ok'},
+{id:3,name:'Ernesto & Ada',guests:150,dishes:['lechon','ropa','moro','yuca','guava','flan'],day:open(6),zip:'33702',time:'19:00',staff:true,st:'ok'},
+{id:4,name:'Coach Rivera',guests:45,dishes:['ropa','moro','maduro'],day:open(9),zip:'33511',time:'17:30',staff:false,st:'new'}];
+const used=k=>orders.filter(o=>o.day===k).reduce((a,o)=>a+o.guests,0);
+// ---------- the table
+function food(m,x,y,w,h){let s='',r=1;const R=()=>(r=(r*16807+m.id.length*97)%2147483647)/2147483647;const a=(n,f)=>{for(let i=0;i<n;i++)s+=f(x+8+R()*(w-16),y+7+R()*(h-14),R())};
+if(m.look==='shred')a(95,(u,v,q)=>`<path d="M${u-9} ${v}q9 ${q*12-6} 18 ${q*6-3}" stroke="${q>.5?m.c2:'#fff'}" stroke-opacity="${q>.5?.8:.34}" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+if(m.look==='chunk')a(17,(u,v,q)=>`<ellipse cx="${u}" cy="${v}" rx="${8+q*6}" ry="${6+q*4}" fill="${q>.55?m.c2:m.c1}" stroke="#fff" stroke-opacity=".35" transform="rotate(${q*180} ${u} ${v})"/>`);
+if(m.look==='grain')a(120,(u,v,q)=>`<rect x="${u}" y="${v}" width="6" height="2.6" rx="1.3" fill="${q>.42?m.c2:'#241414'}" transform="rotate(${q*360} ${u} ${v})"/>`);
+if(m.look==='slice')for(let i=0;i<14;i++){const u=x+17+(i%5)*(w-32)/4.3,v=y+15+Math.floor(i/5)*(h-26)/2.2;s+=`<ellipse cx="${u}" cy="${v}" rx="${w/11}" ry="${h/9.5}" fill="${m.c1}" stroke="#fff" stroke-opacity=".28" stroke-width="2" transform="rotate(${R()*50-25} ${u} ${v})"/>`}
+if(m.look==='leaf')a(24,(u,v,q)=>`<path d="M${u-10} ${v}q10 -13 20 0q-10 13 -20 0" fill="${q>.8?'#d8432f':q>.6?'#d9e58a':q>.3?m.c2:'#8cc56a'}" transform="rotate(${q*360} ${u} ${v})"/>`);
+if(m.look==='square')for(let i=0;i<10;i++){const u=x+9+(i%5)*(w-16)/5,v=y+9+Math.floor(i/5)*(h-14)/2;s+=`<rect x="${u}" y="${v}" width="${(w-16)/5-5}" height="${(h-14)/2-6}" rx="4" fill="#e8b463" stroke="#a8641d" stroke-width="1.6"/><circle cx="${u+(w-16)/10-2}" cy="${v+(h-14)/4-3}" r="5" fill="${m.c2}"/>`}
+if(m.look==='round')for(let i=0;i<8;i++){const u=x+20+(i%4)*(w-34)/3.2,v=y+18+Math.floor(i/4)*(h-30)/1.1;s+=`<circle cx="${u}" cy="${v}" r="13" fill="${m.c1}" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>`}
+return s}
+let shown=new Set();
+function table(){const pl=plan(S.guests,S.dishes),ids=M.map(m=>m.id).filter(i=>pl[i]),n=ids.length,c=n<=1?1:n<=4?2:3,rows=Math.max(1,Math.ceil(n/c)),W=640,H=500,x0=44,y0=58,gw=(W-88)/c,gh=(H-116)/rows,w=Math.min(gw-22,236),h=Math.min(gh-34,150);
+let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${S.guests} ${T().guests.toLowerCase()}, ${ids.map(i=>pl[i]+' '+by[i].n[li()]).join(', ')}">`;
+const per=Math.ceil(S.guests/2),r=Math.min(15,(W-40)/per/2-1);for(let i=0;i<S.guests;i++){const top=i<per,k=top?i:i-per,cnt=top?per:S.guests-per,x=W/2+(k-(cnt-1)/2)*Math.min(38,(W-40)/per);s+=`<circle cx="${x.toFixed(1)}" cy="${top?24:H-24}" r="${r.toFixed(1)}" fill="#fff" stroke="#7d4a5c" stroke-width=".8"/><circle cx="${x.toFixed(1)}" cy="${top?24:H-24}" r="${(r*.62).toFixed(1)}" fill="none" stroke="#c9d3d8" stroke-width="1.2"/>`}
+ids.forEach((id,i)=>{const m=by[id],row=Math.floor(i/c),inRow=row===rows-1?n-row*c:c,x=x0+(i%c)*gw+(gw-w)/2+(c-inRow)*gw/2,y=y0+row*gh+(gh-h)/2-6,q=pl[id];s+=`<g ${shown.has(id)?'':'class="tray" style="transform-box:fill-box;transform-origin:center"'}>`;
+for(let k=Math.min(q-1,3);k>0;k--)s+=`<rect x="${x+k*4}" y="${y+k*4}" width="${w}" height="${h}" rx="9" fill="#b9c4ca" stroke="#7f8d95"/>`;
+s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="#dfe6ea" stroke="#8f9ca4" stroke-width="1.5"/><rect x="${x+9}" y="${y+9}" width="${w-18}" height="${h-18}" rx="5" fill="${m.look==='slice'||m.look==='round'?m.c2:m.c1}"/><svg x="${x+9}" y="${y+9}" width="${w-18}" height="${h-18}" viewBox="${x+9} ${y+9} ${w-18} ${h-18}">${food(m,x+9,y+9,w-18,h-18)}</svg>`;
+const txt=m.n[li()],tw=Math.min(w+6,Math.max(96,txt.length*9.6+52)),fs=Math.min(17,(tw-50)/txt.length*1.72);s+=`<g transform="rotate(${i%2?1.6:-1.8} ${x+w/2} ${y+h})"><path d="M${x+w/2-tw/2} ${y+h-13}h${tw}l-4 7 4 7 -4 7 4 6h-${tw}l4 -7 -4 -6 4 -7z" fill="#ffdf7e"/><text x="${x+w/2-tw/2+12}" y="${y+h+6}" font-family="Marker" font-size="${fs.toFixed(1)}" fill="#2b1230">${txt}</text><text x="${x+w/2+tw/2-12}" y="${y+h+6}" text-anchor="end" font-family="Marker" font-size="17" fill="#a90f4b">x${q}</text></g></g>`});
+shown=new Set(ids);return s+'</svg>'}
+// ---------- customer
+function dishes(g){const t=T();return`<fieldset><legend>${t[g]}</legend>${M.filter(m=>m.g===g).map(m=>`<label class="dish"><input type="checkbox" value="${m.id}" ${S.dishes.includes(m.id)?'checked':''}><span><b>${m.n[li()]}</b><span>${m.d[li()]}</span></span><em>${usd(m.price)}</em></label>`).join('')}</fieldset>`}
+function customer(){const t=T(),f=S.f,es=lang==='es';$('#app').innerHTML=`<header><div class="name">Tía Nena<small>${t.tag}</small></div><button class="plain" id="lang" type="button" lang="${es?'en':'es'}">${t.other}</button></header>
+<main><div class="top"><section class="build"><h1>${t.h1}</h1><div class="guests"><output id="g" for="gr"></output><input id="gr" type="range" min="15" max="150" step="5" value="${S.guests}" aria-label="${t.guests}"></div><p class="hint">${t.hint}</p></section>
+<section class="table"><div class="stick"><div id="tb"></div><div class="sum"><span id="sl"></span><strong id="st" aria-live="polite"></strong><a class="go" href="#day">${t.see}</a></div></div></section>
+<section class="build food"><h2>${t.food}</h2><p class="hint" style="margin-bottom:12px">${t.feeds[0].toUpperCase()+t.feeds.slice(1)}.</p>${['main','side','sweet'].map(dishes).join('')}</section></div>
+<div class="rest" id="day"><section><h2>${t.pick}</h2><p>${t.pickHint}</p><div class="cal" id="cal"></div></section>
+<form id="f" novalidate><h2>${t.where}</h2><div class="two"><label class="f">${t.name}<input name="name" autocomplete="name" value="${f.name}"></label><label class="f">${t.contact}<input name="contact" value="${f.contact}"></label></div>
+<div class="two"><label class="f">${t.zip}<input name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" value="${f.zip}"></label><label class="f">${t.time}<input name="time" type="time" value="${f.time}"></label></div>
+<label class="f">${t.addr}<input name="addr" autocomplete="street-address" value="${f.addr}"></label>
+<label class="f">${t.serve}<select name="staff"><option value="">${t.drop}</option><option value="1" ${S.staff?'selected':''}>${t.staff}</option></select></label>
+<div class="bill" id="bill"></div><p class="err" id="err" role="alert"></p><button class="go" id="pay"></button></form></div></main>
+<div class="bar"><span><strong id="bt"></strong><br><span id="bp"></span></span><a class="go" href="#day">${t.see}</a></div>`;
+$('#lang').onclick=()=>{lang=es?'en':'es';shown=new Set();draw()};
+$('#gr').oninput=e=>{S.guests=+e.target.value;if(S.day&&CAP-used(S.day)<S.guests)S.day=null;fresh()};
+document.querySelectorAll('.dish input').forEach(i=>i.onchange=()=>{S.dishes=[...document.querySelectorAll('.dish input:checked')].map(x=>x.value);fresh()});
+$('#f').oninput=e=>{const n=e.target.name;if(n==='staff')S.staff=!!e.target.value;else S.f[n]=e.target.value;e.target.removeAttribute('aria-invalid');fresh()};
+$('#f').onsubmit=e=>{e.preventDefault();const E=t.e,bad=(n)=>{$('#err').textContent=E[n];const i=e.target.elements[n];if(i){i.setAttribute('aria-invalid','true');i.focus()}else if(n==='day')$('#cal .day:not(:disabled)')?.focus()};
+if(!S.dishes.some(i=>by[i].g==='main'))return bad('dish');if(!S.day)return bad('day');if(!f.name.trim())return bad('name');if(!/@.+\.|(\d\D*){10}/.test(f.contact))return bad('contact');if(!/^(33[567]|346)\d\d$/.test(f.zip.trim()))return bad('zip');if(!f.addr.trim())return bad('addr');
+done={id:Date.now(),name:f.name.trim(),guests:S.guests,dishes:[...S.dishes],day:S.day,zip:f.zip,time:f.time||'18:00',staff:S.staff,st:'new'};orders.unshift(done);prepDay=done.day;draw();scrollTo(0,0)};
+fresh()}
+function fresh(){const t=T(),x=price({...S,zip:S.f.zip}),has=S.dishes.length;$('#g').textContent=S.guests;$('#gr').setAttribute('aria-valuetext',S.guests+' '+t.guests);$('#tb').innerHTML=table();$('#st').textContent=usd(x.food);$('#sl').innerHTML=`<b>${t.total}</b><br>${x.n} ${t.trays}, ${usd(x.food/S.guests)} ${t.pp}`;$('#bt').textContent=usd(x.food);$('#bp').textContent=usd(x.food/S.guests)+' '+t.pp;
+$('#bill').innerHTML=[[t.bFood,x.food],[t.bDel,x.del],...(S.staff?[[t.bStaff,x.staff]]:[]),[t.bTax,x.tax],[t.bTotal,x.total,'t'],[t.bDep,x.dep,'t']].map(([a,b,c])=>`<div class="${c||''}"><span>${a}</span><span>${usd(has?b:0)}</span></div>`).join('');$('#pay').textContent=t.pay(usd(has?x.dep:0));
+let h='';for(let i=0;i<7;i++)h+=`<i>${new Date(2026,1,1+i).toLocaleDateString(lang==='es'?'es-US':'en-US',{weekday:'short'}).replace('.','')}</i>`;const st=add(-D0.getDay());for(let i=0;i<28;i++){const d=new Date(st);d.setDate(d.getDate()+i);const k=key(d),r=CAP-used(k),past=d<D0;let why=past?'':d<add(2)?t.soon:d.getDay()===0?t.shut:r<S.guests?(r<15?t.full:r+' '+t.left):'',off=past||!!why;h+=past?'<span></span>':`<button type="button" class="day" data-k="${k}" ${off?'disabled':''} aria-pressed="${S.day===k}" aria-label="${fmt(k)}${why?', '+why:''}">${d.getDate()}<small>${why||(r<CAP?r+' '+t.left:'')}</small></button>`}
+$('#cal').innerHTML=h;document.querySelectorAll('.day:not(:disabled)').forEach(b=>b.onclick=()=>{S.day=b.dataset.k;$('#err').textContent='';fresh();$(`.day[data-k="${S.day}"]`).focus({preventScroll:true})})}
+function thanks(){const t=T(),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));$('#app').innerHTML=`<header><div class="name">Tía Nena<small>${t.tag}</small></div></header><main class="done"><h1>${esc(t.okH(done.name))}</h1><p>${t.okP(fmt(done.day),done.guests)}</p><ul>${t.okL.map(x=>`<li>${x}</li>`).join('')}</ul><button class="go" id="see" type="button">${t.okB}</button><br><button class="plain" id="ag" type="button">${t.again}</button></main>`;$('#see').onclick=()=>{view='o';draw();scrollTo(0,0)};$('#ag').onclick=()=>{done=null;S.day=null;shown=new Set();draw()}}
+// ---------- owner
+function owner(){const t=T(),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),wk=orders.filter(o=>o.st==='ok'&&from(o.day)<add(8)),dayset=[...new Set(orders.map(o=>o.day))].sort();if(!dayset.includes(prepDay))prepDay=dayset[0]||null;
+const sum=(a,f)=>a.reduce((x,o)=>x+f(o),0),list={};orders.filter(o=>o.day===prepDay).forEach(o=>{const p=plan(o.guests,o.dishes);for(const i in p)by[i].r.forEach(([en,es,q,u])=>{const k=en+u;(list[k]=list[k]||{n:lang==='es'?es:en,q:0,u}).q+=q*p[i]})});const u=prepDay?used(prepDay):0;
+$('#app').innerHTML=`<main class="owner"><div style="display:flex;justify-content:space-between;gap:16px;align-items:start"><h1>${t.oH}</h1><button class="plain" id="lang" type="button">${t.other}</button></div>
+<div class="nums"><div><b>${orders.filter(o=>o.st==='new').length}</b>${t.n1}</div><div><b>${sum(wk,o=>o.guests)}</b>${t.n2}</div><div><b>${usd(sum(wk,o=>price(o).total))}</b>${t.n3}</div><div><b>${usd(sum(orders,o=>price(o).dep))}</b>${t.n4}</div></div>
+<div class="cols"><section><h2>${t.orders}</h2>${[...orders].sort((a,b)=>(a.st==='new'?0:1)-(b.st==='new'?0:1)||(a.day<b.day?-1:1)).map(o=>{const x=price(o);return`<article class="ticket ${o.st}"><div class="r"><b>${esc(o.name)}</b><span>${o.st==='new'?t.isNew:t.ok}</span></div><p>${fmt(o.day)}, ${hour(o.time)}. <b style="font-weight:600">${o.guests} ${t.guests.toLowerCase()}</b>. ${o.staff?t.with:t.dropS}, ${esc(o.zip)}.</p><ul>${Object.entries(x.p).map(([i,q])=>`<li>${q} x ${by[i].n[li()]}</li>`).join('')}</ul><p>${t.bTotal} ${usd(x.total)}. ${t.dep} ${usd(x.dep)}. ${t.bal} ${usd(x.total-x.dep)}. ${t.cost} ${Math.round(x.cost/x.food*100)}%.</p>${o.st==='new'?`<div class="acts"><button class="btn y" data-y="${o.id}" type="button">${t.yes}</button><button class="btn" data-n="${o.id}" type="button">${t.no}</button></div>`:''}</article>`}).join('')}</section>
+<section><h2>${t.prep}</h2><p style="margin-bottom:10px">${t.prepHint}</p><div class="days">${dayset.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===prepDay}">${fmt(d,{weekday:'short',month:'short',day:'numeric'})}</button>`).join('')}</div><div class="prep">${prepDay?`<h3>${fmt(prepDay)}</h3><p>${t.room(u,CAP)}</p><div class="cap"><i style="width:${Math.min(100,u/CAP*100)}%"></i></div><table>${Object.values(list).sort((a,b)=>(b.u==='lb')-(a.u==='lb')||b.q-a.q).map(i=>`<tr><td>${i.n}</td><td>${Math.round(i.q*10)/10} ${i.u}</td></tr>`).join('')}</table><p class="hint" style="margin:12px 0">${t.invented}</p><button class="btn" id="pr" type="button">${t.print}</button>`:`<p>${t.none}</p>`}</div></section></div></main>`;
+$('#lang').onclick=()=>{lang=lang==='es'?'en':'es';draw()};document.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{orders.find(o=>o.id==b.dataset.y).st='ok';draw()});document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{orders=orders.filter(o=>o.id!=b.dataset.n);draw()});document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{prepDay=b.dataset.d;draw()});if($('#pr'))$('#pr').onclick=()=>print()}
+function draw(){const t=T(),n=orders.filter(o=>o.st==='new').length;document.documentElement.lang=lang;$('#note').textContent=t.note;$('#vc').textContent=t.vc;$('#vo').innerHTML=t.vo+(n?`<span class="badge">${n}</span>`:'');$('#vc').setAttribute('aria-pressed',view==='c');$('#vo').setAttribute('aria-pressed',view==='o');view==='o'?owner():done?thanks():customer()}
+$('#vc').onclick=()=>{view='c';shown=new Set();draw()};$('#vo').onclick=()=>{view='o';draw()};draw();
+</script>
+</body>
+</html>
