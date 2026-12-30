@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es" data-app-name="Costo Claro" data-brand="costo-claro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Demo de Costo Claro: cuánto cuesta cada plato, con un restaurante inventado."
+    />
+    <meta name="theme-color" content="#102a43" />
+    <title>Demo de Costo Claro | Wuevas</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css?v=20261225-radar-2" />
+    <script src="./demo.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Saltar al contenido</a>
+    <div class="demo-bar"><span>Demo con un restaurante inventado. Tus cambios se quedan en esta pestaña.</span> <button type="button" data-demo-reset>Empezar de nuevo</button> <a href="/">Volver a Wuevas</a></div>
+<style>.demo-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 20px;padding:8px 16px;background:#24402f;color:#fffaf2;font:500 15px/1.5 system-ui,sans-serif}.demo-bar button,.demo-bar a{min-height:48px;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.feedback-button,p:has(>[data-action="feedback-open"]),[data-action="feedback-open"]{display:none!important}</style>
+
+    <header class="app-header">
+      <button class="brand" type="button" data-action="home" aria-label="Ir a recetas">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>
+          <small>Cocina Demo</small>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-button is-active" type="button" data-action="view" data-view="recipes">
+          Recetas
+        </button>
+        <button class="nav-button" type="button" data-action="view" data-view="ingredients">
+          Ingredientes
+        </button>
+        <button class="nav-button" type="button" data-action="view" data-view="reviews" data-review-tab hidden>
+          POR REVISAR (0)
+        </button>
+        <button class="nav-button" type="button" data-action="view" data-view="radar">
+          Radar
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="feedback-button" type="button" data-action="feedback-open">Sugerencias</button>
+        <button class="text-button" type="button" data-action="open-support" data-support-entry hidden></button>
+      </div>
+    </header>
+
+    <div class="review-banner" data-review-banner role="status" hidden></div>
+
+    <div class="workspace">
+      <nav class="category-bar" aria-label="Categorías" data-category-nav></nav>
+
+      <main id="app" class="app-shell" tabindex="-1">
+        <div class="loading-state"><span></span><p>Cargando el costeo…</p></div>
+      </main>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <div class="toast toast-undo" role="status" aria-live="polite" data-undo-toast></div>
+  </body>
+</html>
