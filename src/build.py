@@ -12,7 +12,7 @@ T = {
   h1="See what we build. Then try it yourself.",
   sub="Wuevas is Jose Bonaguro’s software studio in Tampa. We build web apps, websites and automation, in English and Spanish. Open any project below.",
   cta="See the projects", cta2="Email Jose",
-  hero_alt="Costo Claro asking its owner about three prices, with ResumeYa open on a phone",
+  hero_alt="Costo Claro asking its owner about two prices, with ResumeYa open on a phone",
   h_products="Products", products=[
     dict(id="resumeya", name="ResumeYa", kind="Web app with payments", img="resumeya", lang="Spanish",
       text="A worker writes their experience in Spanish and gets a resume in English for US jobs. The preview is free; the download is paid.",
@@ -40,7 +40,7 @@ T = {
   h1="Mira lo que hacemos. Después, pruébalo.",
   sub="Wuevas es el estudio de software de Jose Bonaguro en Tampa. Hacemos aplicaciones web, sitios y automatización, en español y en inglés. Abre cualquier proyecto.",
   cta="Ver los proyectos", cta2="Escribir a Jose",
-  hero_alt="Costo Claro le pregunta al dueño por tres precios, y ResumeYa abierto en un teléfono",
+  hero_alt="Costo Claro le pregunta al dueño por dos precios, y ResumeYa abierto en un teléfono",
   h_products="Productos", products=[
     dict(id="resumeya", name="ResumeYa", kind="Aplicación web con pagos", img="resumeya", lang="Español",
       text="Una persona cuenta su experiencia en español y recibe un resume en inglés para trabajos en Estados Unidos. La vista previa es gratis; la descarga se paga.",
