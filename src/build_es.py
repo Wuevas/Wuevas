@@ -19,13 +19,17 @@ T = [
  ("'Open Costo Claro demo'", "'Abrir el demo de Costo Claro'"), ("'Open ResumeYa'", "'Abrir ResumeYa'"), ("'Open QuoteFlow demo'", "'Abrir el demo de QuoteFlow'"),
  ('id="work-title">Products<', 'id="work-title">Productos<'), ('Our server checks the products we run throughout the day and tests the ResumeYa checkout every morning.', 'Nuestro servidor revisa los productos durante el día y prueba el pago de ResumeYa cada mañana.'),
  ('What does each plate really cost? Costo Claro shows restaurants the numbers and asks when a price looks wrong. It’s in Spanish, and a restaurant client pays to use it.', '¿Cuánto cuesta de verdad cada plato? Costo Claro le muestra los números al restaurante y pregunta cuando un precio se ve raro. Está en español, y un restaurante cliente paga por usarlo.'),
- ('              Try Costo Claro\n', '              Probar Costo Claro\n'), ('Costo Claro compares two prices for white cheese and shows how the difference affects the cost of a quesadilla.', 'Costo Claro compara dos precios del queso blanco y muestra cuánto cambia el costo de una quesadilla.'),
+
  ('Write about your work experience in Spanish and get a resume in English for US jobs. Preview it for free. Pay when you download it.', 'Cuenta tu experiencia en español y recibe un resume en inglés para trabajos en Estados Unidos. La vista previa es gratis. Pagas cuando lo descargas.'),
- ('              Open ResumeYa\n', '              Abrir ResumeYa\n'), ('ResumeYa turns a Spanish description of hotel housekeeping duties into English resume bullet points.', 'ResumeYa convierte tareas de limpieza de hotel escritas en español en líneas de un resume en inglés.'),
- ('The ResumeYa mobile page with the free preview button and sample resume.', 'ResumeYa en el celular, con el botón de vista previa gratis y un resume de ejemplo.'),
+
+
  ('A place for cleaning companies to write a quote, email it to a customer, follow up and mark it won.', 'Las empresas de limpieza escriben la cotización, la envían por correo, dan seguimiento y marcan si la ganaron. Está en inglés.'),
- ('              Try QuoteFlow\n', '              Probar QuoteFlow\n'), ('QuoteFlow shows a draft home cleaning quote alongside the quote list, follow-up controls and outcome options.', 'QuoteFlow con una cotización de limpieza abierta, la lista de cotizaciones y las opciones de seguimiento.'),
- ('id="client-title">Client work<', 'id="client-title">Clientes<'), ('Café website featuring a pancake breakfast.', 'Página de un café con un desayuno de pancakes.'), ('Lawn care website with a Tampa yard and an estimate request.', 'Página de cuidado de césped con un jardín de Tampa.'),
+
+ ('id="client-title">Client work<', 'id="client-title">Clientes<'), ('aria-label="Client work"', 'aria-label="Clientes"'), ('aria-label="Products"', 'aria-label="Productos"'),
+ ('                Try the demo\n', '                Probar el demo\n'), ('                Open the app\n', '                Abrir la app\n'), ('                Visit the site\n', '                Ver la página\n'),
+ ('aria-label="Try the demo: ', 'aria-label="Probar el demo: '), ('aria-label="Open the app: ', 'aria-label="Abrir la app: '), ('aria-label="Visit the site: ', 'aria-label="Ver la página: '),
+ ('>Two locations in Ecuador<', '>Dos locales en Ecuador<'), ('A Spanish-language website for a café and bistro. Guests can look through the menu and reserve a table.', 'Página en español para un café y bistró. Los clientes ven el menú y reservan una mesa.'),
+ ('A website for a Tampa lawn care company. Homeowners can see the services and request an estimate.', 'Página para una empresa de cuidado de césped en Tampa. Los clientes ven los servicios y piden un presupuesto.'),
  ('aria-label="Jose Bonaguro’s initials"', 'aria-label="Iniciales de Jose Bonaguro"'), ('>About me<', '>Quién soy<'),
  ('I spent about ten years running restaurant operations and taught myself to write software. I’m based in Tampa and work in English and Spanish.', 'Dirigí operaciones de restaurantes por unos diez años y aprendí a programar por mi cuenta. Vivo en Tampa y trabajo en español y en inglés.'),
  ('aria-label="Wuevas, back to top"', 'aria-label="Wuevas, volver arriba"'), ('aria-label="Footer"', 'aria-label="Pie de página"'), ('<a href="/privacy.html">Privacy</a>', '<a href="/privacy.html">Privacidad (en inglés)</a>'), ('alt="Supported by ElevenLabs Grants"', 'alt="Con el apoyo de ElevenLabs Grants"'),

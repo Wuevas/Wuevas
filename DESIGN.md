@@ -57,3 +57,6 @@ The electronic object, pixel drawings, tight sans-serif typography and electric 
 ## Verification
 
 The layout and interactions were reviewed from the code. Browser screenshots, runtime checks and font loading remain unverified because this design was produced without tools.
+
+## 2026-12-30: combined version (Jose's pick)
+Hero with the product player (design A) + the product section with the side menu that follows the page (design B), in A's colors. Client work uses the same section. `src/build_es.py` writes the Spanish page.
