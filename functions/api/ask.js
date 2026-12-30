@@ -46,6 +46,16 @@ Examples:
 "se cayo un arbol en mi techo" -> {"lang":"es","topics":["storm"],"job":"roof","sqft":null}
 "si no me gusta me devuelven el dinero" -> {"lang":"es","topics":["refund"],"job":null,"sqft":null}
 "do you do bathrooms" -> {"lang":"en","topics":["svcs"],"job":"bath","sqft":null}`;
+// The owner's saved answers: finds the saved question that this message repeats, across English and Spanish.
+const SAME = `A remodeling company saved some customer questions with their answers. A new message arrives, in English or Spanish.
+Decide which saved question has the answer to the message. The language can differ: "piscina" and "alberca" mean pool, "cerca" means fence.
+The subject must be the same thing. A different service, material or subject is not a match.
+Reply with one line of JSON and nothing else: {"subject":"what the message is about, in English","n":number of the saved question, or null}
+Examples, with saved 0: "Do you install solar panels?" and 1: "tienen descuento para veteranos":
+"ponen paneles solares" -> {"subject":"solar panels","n":0}
+"any discount for military" -> {"subject":"military discount","n":1}
+"how much is a kitchen" -> {"subject":"kitchen price","n":null}
+"do you install windows" -> {"subject":"windows","n":null}`;
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
 export async function onRequestPost({ request, env }) {
@@ -57,10 +67,17 @@ export async function onRequestPost({ request, env }) {
   if (!q) return json({ error: "empty" }, 400);
   if (!env.AI) return json({ error: "no-ai" }, 503);
   try {
-    const r = await env.AI.run(MODEL, { messages: [{ role: "system", content: SYS }, { role: "user", content: `${last ? `(The last job they asked about: ${last}. Use it only if this message continues it.)\n` : ""}${saved.length ? `The owner already answered these questions (number: question):\n${saved.map((s, i) => `${i}: ${JSON.stringify(s)}`).join("\n")}\nIf the message asks the same thing as one of them, in any words or language, add "saved":number to the JSON. If not, "saved":null.\n` : ""}Message: ${JSON.stringify(q)}` }], max_tokens: 110, temperature: 0, chat_template_kwargs: { enable_thinking: false } });
-    const text = typeof r?.response === "string" ? r.response : r?.response ? JSON.stringify(r.response) : r?.choices?.[0]?.message?.content || (r?.output || []).flatMap(o => o.content || []).map(c => c.text || "").join("") || "";
-    const m = text.replace(/<think>[\s\S]*?<\/think>/g, "").match(/\{[\s\S]*\}/); if (!m) return json({ error: "parse" }, 502);
-    const o = JSON.parse(m[0]), topics = (Array.isArray(o.topics) ? o.topics : [o.topics]).filter(t => Object.hasOwn(T, t)).slice(0, 2), sq = Number(o.sqft);
-    return json({ saved: saved.length && Number.isInteger(o.saved) && o.saved >= 0 && o.saved < saved.length ? o.saved : null, lang: o.lang === "es" ? "es" : "en", topics: topics.length ? topics : ["none"], job: JOBS.includes(o.job) ? o.job : null, sqft: sq > 0 && sq < 20000 ? Math.round(sq) : null });
+    const ask = async (system, user) => {
+      const r = await env.AI.run(MODEL, { messages: [{ role: "system", content: system }, { role: "user", content: user }], max_tokens: 90, temperature: 0, chat_template_kwargs: { enable_thinking: false } });
+      const text = typeof r?.response === "string" ? r.response : r?.response ? JSON.stringify(r.response) : r?.choices?.[0]?.message?.content || (r?.output || []).flatMap(o => o.content || []).map(c => c.text || "").join("") || "";
+      return JSON.parse(text.replace(/<think>[\s\S]*?<\/think>/g, "").match(/\{[\s\S]*\}/)[0]);
+    };
+    const [o, same] = await Promise.all([
+      ask(SYS, `${last ? `(The last job they asked about: ${last}. Use it only if this message continues it.)\n` : ""}Message: ${JSON.stringify(q)}`),
+      saved.length ? ask(SAME, `Saved questions:\n${saved.map((s, i) => `${i}: ${JSON.stringify(s)}`).join("\n")}\nMessage: ${JSON.stringify(q)}`).catch(() => null) : null
+    ]);
+    const n = Number.isInteger(same?.n) && same.n >= 0 && same.n < saved.length ? same.n : null;
+    const topics = (Array.isArray(o.topics) ? o.topics : [o.topics]).filter(t => Object.hasOwn(T, t)).slice(0, 2), sq = Number(o.sqft);
+    return json({ saved: n, lang: o.lang === "es" ? "es" : "en", topics: topics.length ? topics : ["none"], job: JOBS.includes(o.job) ? o.job : null, sqft: sq > 0 && sq < 20000 ? Math.round(sq) : null });
   } catch (e) { return json({ error: "ai" }, 502); }
 }
