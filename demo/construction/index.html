@@ -196,7 +196,7 @@ function learn(){learned=asks.filter(a=>a.a).map(a=>{const w=[...new Set(norm(a.
 function status(s){state=s;const e=$('#sv'),t=X_();if(!e)return;e.className=s==='s3'?'bad':'';e.textContent=s==='s2'?t.s2(new Date(when).toLocaleTimeString(ui==='es'?'es-US':'en-US',{hour:'numeric',minute:'2-digit'})):s?t[s]:'';$('#rt').hidden=s!=='s3'}
 let turn=0;function keep(){learn();status('s1');clearTimeout(keep.t);const me=++turn;keep.t=setTimeout(async()=>{const{dep,refund,warranty,visit,start,min,tarp,price}=F;try{const r=await call('PUT',key(true),JSON.stringify({facts:{dep,refund,warranty,visit,start,min,tarp},price,answers:asks.filter(a=>a.a).map(({q,a})=>({q,a}))}));if(!r.ok)throw 0;when=(await r.json()).at;if(me===turn)status('s2')}catch(e){if(me===turn)status('s3')}},500)}
 async function load(){const k=key();if(!k)return;try{const r=await call('GET',k);if(!r.ok)return;const o=await r.json();if(o.empty||turn)return;Object.assign(F,o.facts);Object.assign(F.price,o.price);const have=o.answers.map(a=>a.q.toLowerCase());asks=[...asks.filter(a=>!have.includes(a.q.toLowerCase())),...o.answers];when=o.at;state='s2';learn();if(log.length<2)log=[];draw()}catch(e){}}
-$('#vc').onclick=()=>{view='c';draw()};$('#vo').onclick=()=>{view='o';document.body.classList.remove('op');draw();scrollTo(0,0)};draw();load();if(location.hash==='#estimate')document.fonts.ready.then(()=>$('#estimate').scrollIntoView({behavior:'instant'}));
+$('#vc').onclick=()=>{view='c';draw()};$('#vo').onclick=()=>{view='o';document.body.classList.remove('op');draw();scrollTo(0,0)};draw();load();if(location.hash==='#chat')setOpen(true);if(location.hash==='#estimate')document.fonts.ready.then(()=>$('#estimate').scrollIntoView({behavior:'instant'}));
 </script>
 </body>
 </html>

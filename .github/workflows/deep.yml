@@ -1,0 +1,20 @@
+name: deep
+# Every night: follows every link of our sites, checks every page it finds and taps every button of the demos. Also on demand.
+on:
+  schedule: [{cron: '23 7 * * *'}]
+  pull_request: {paths: ['tools/walk/deep.mjs', 'tools/walk/look.mjs', '.github/workflows/deep.yml']}
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  deep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm init -y >/dev/null && npm i --no-save playwright@1.58 && npx playwright install --with-deps chromium
+      - run: node tools/walk/deep.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: deep, path: walk-out, retention-days: 7}
