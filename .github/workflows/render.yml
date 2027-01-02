@@ -1,0 +1,35 @@
+name: render
+on:
+  push:
+    branches: [render-fryer]
+permissions:
+  contents: write
+jobs:
+  view:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [fit, oil, apart, near, gas, move, 'off', lift, pan, drain, fill, line, work, fry]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install -q bpy==5.3.1 pillow || pip install -q bpy pillow
+      - run: sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libxfixes3 libgl1 libegl1 >/dev/null
+      - run: python -W ignore tools/render/render.py ${{ matrix.v }} 1800 950 110 ${{ matrix.v }}.png .1
+      - run: python -c "from PIL import Image; Image.open('${{ matrix.v }}.png').convert('RGB').save('${{ matrix.v }}.webp',quality=94,method=6)"
+      - uses: actions/upload-artifact@v4
+        with: {name: 'v-${{ matrix.v }}', path: '${{ matrix.v }}.webp'}
+  save:
+    needs: view
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: pics, merge-multiple: true}
+      - run: |
+          git config user.name render && git config user.email admin@wuevas.com
+          git checkout -b render-fryer-out && mkdir -p pics && git add pics && git commit -qm "Finished pictures" && git push -f origin render-fryer-out
