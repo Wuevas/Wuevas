@@ -90,7 +90,7 @@ $('#app').innerHTML=`<div class="demo"><span>${t.note}</span><a href="https://wu
 <section><div class="g"><div><h2>${t.s1}</h2><p>${t.s1p}</p><ul>${t.s1l.map(x=>`<li>${x}</li>`).join('')}</ul><p>${[t.s1s,t.s1t].map(a=>`<a href="${a[1]}" rel="noopener" style="display:inline-block;padding:6px 18px 6px 0">${a[0]}</a>`).join('')}</p></div><div><h2>${t.s2}</h2><ul>${t.s2l.map(x=>`<li>${x}</li>`).join('')}</ul><p><a href="${t.s2s[1]}" rel="noopener" style="display:inline-block;padding:6px 0">${t.s2s[0]}</a></p></div></div></section>
 <section class="end"><h2>${t.e}</h2><p>${t.ep}</p><a class="go" href="${est()}">${t.est}</a></section></main>
 <footer><p>${t.ft}<a href="tel:+18132743100">(813) 274-3100</a>${t.ft2}</p></footer>`;
-if(!stage){stage=document.createElement('div');stage.className='st';stage.innerHTML='<img src="house.webp" width="1200" height="800" alt=""><span class="hint"></span>'}
+if(!stage){stage=document.createElement('div');stage.className='st';stage.innerHTML='<img src="house.webp?v=527238de" width="1200" height="800" alt=""><span class="hint"></span>'}
 stage.querySelector('img').alt=t.alt;stage.querySelector('.hint').textContent=t.hint;$('#slot').replaceWith(stage);
 $('#lg').onclick=()=>{ui=ui==='es'?'en':'es';url();draw()};document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>pick(b.dataset.k));panel()}
 function url(){history.replaceState(null,'',`?lang=${ui}${sel?'&part='+sel:''}`)}
@@ -108,7 +108,7 @@ e.querySelectorAll('[data-n]').forEach(c=>c.onchange=()=>{h[c.dataset.n]=c.check
 if($('#cp'))$('#cp').onclick=async()=>{const m=r.p.filter((_,n)=>!h[n]).map(p=>`- ${p[0][i]}: ${p[1][i]}`).join('\n');try{await navigator.clipboard.writeText(`${r.n[i]}\n${m}\n${S[r.s[0]][0]}`);$('#cp').textContent=t.ok}catch{$('#cp').textContent=t.bad}}}
 draw();
 /* The model loads after the page is readable. Without WebGL the drawing stays and the buttons do the same job. */
-const load=()=>import('./house.js').then(async m=>{api=await m.start(stage,{onPick:pick,still});if(sel)api.pick(sel);requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.add('on')))}).catch(()=>{stage.querySelector('.hint').hidden=true;stage.querySelectorAll('canvas').forEach(c=>c.remove())});
+const load=()=>import('./house.js?v=1313d718').then(async m=>{api=await m.start(stage,{onPick:pick,still});if(sel)api.pick(sel);requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.add('on')))}).catch(()=>{stage.querySelector('.hint').hidden=true;stage.querySelectorAll('canvas').forEach(c=>c.remove())});
 'requestIdleCallback'in window?requestIdleCallback(load,{timeout:1200}):setTimeout(load,300);
 </script>
 </body>
