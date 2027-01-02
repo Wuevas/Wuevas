@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Build it on the house and see the price. Nivel Builders (demo by Wuevas)</title>
+<meta name="description" content="Add a deck, a room or a new roof to a 3D house and watch the price change. A demo; the builder and the prices are invented.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../f/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Shoulders;font-weight:800;src:url(../f/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Overpass;font-weight:400;src:url(../f/overpass-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Overpass;font-weight:700;src:url(../f/overpass-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{--hi:#ffd21f;--ink:#22262a;--soft:#4f565c;--wall:#f1f2f0;--line:#b9bfc2;--red:#b3261e;--ok:#1d6b45;--pad:clamp(18px,4.4vw,84px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.5 Overpass,Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:Shoulders,Impact,sans-serif;font-weight:800;line-height:1;margin:0;text-wrap:balance}p,ul,ol{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:4px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.demo{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding:8px var(--pad);font-size:16px}
+.demo a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}.demo :focus-visible{outline-color:var(--hi)}
+.hd{background:var(--hi)}header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px var(--pad)}
+.nm{font:800 clamp(28px,2.5vw,42px)/1 Shoulders,sans-serif;text-decoration:none;min-height:48px;display:flex;align-items:center}
+.hr{display:flex;align-items:center;gap:clamp(12px,1.6vw,28px)}.ln{border:0;background:none;font-weight:700;text-decoration:underline;min-height:48px;padding:0 4px}
+.go{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:6px 22px;border-radius:4px;border:3px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;text-decoration:none}.go:hover{background:#3a4147}.go.w{background:none;color:var(--ink)}.go.w:hover{background:var(--wall)}
+.ttl{padding:6px var(--pad) clamp(16px,1.8vw,30px)}h1{font-size:clamp(40px,5vw,96px);letter-spacing:-.01em}.ttl p{font-size:clamp(17px,1.35vw,23px);margin-top:8px;max-width:44em}
+.app{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(380px,1fr);background:var(--wall)}
+.lf{min-width:0;position:sticky;top:0;align-self:start}
+.st{position:relative;height:clamp(420px,calc(100vh - 290px),860px);overflow:hidden}.st canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .25s;outline:0}.st.on canvas{opacity:1}
+.st img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.st.on img{display:none}
+.hint{position:absolute;left:var(--pad);bottom:12px;color:var(--soft);pointer-events:none}.hint.nx{display:none}
+.all{position:absolute;right:16px;bottom:12px;border:2px solid var(--ink);background:#fff;border-radius:4px;min-height:48px;padding:2px 16px;font-weight:700}.all:hover{background:#fff3b8}
+.pn{background:#fff;border-left:3px solid var(--ink);min-width:0;display:flex;flex-direction:column}
+.jb{border-bottom:1px solid var(--line);padding:0 clamp(18px,2.2vw,40px)}
+.jb label.h{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:72px;cursor:pointer}.jb input[type=checkbox]{width:28px;height:28px;margin:0;accent-color:var(--ink)}
+.jb b{font:800 28px/1 Shoulders,sans-serif;display:block}.jb small{display:block;font-size:16px;color:var(--soft)}.pr{font-weight:700;text-align:right;white-space:nowrap}.jb:not(.on) .pr{color:var(--soft);font-weight:400}
+.op{padding:0 0 18px 42px}.op p{font-size:16px;margin-bottom:6px}.op div{display:flex;flex-wrap:wrap;gap:8px}.op p+div+p{margin-top:12px}
+.sw{display:inline-flex;align-items:center;gap:9px;border:2px solid var(--line);background:#fff;border-radius:4px;min-height:48px;padding:2px 13px 2px 7px;font-size:16px}.sw i{width:30px;height:30px;border-radius:3px;border:1px solid rgba(34,38,42,.35)}.sw:hover{border-color:var(--ink)}.sw[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+.tt{position:sticky;bottom:0;background:var(--hi);border-top:3px solid var(--ink);padding:16px clamp(18px,2.2vw,40px) 18px;margin-top:auto}.tt strong{font:800 clamp(34px,2.9vw,52px)/1 Shoulders,sans-serif;display:block}.tt p{font-size:16px;margin:4px 0 12px}.tt .go{width:100%}.tt .go[disabled]{opacity:.55;cursor:default}
+section{padding:clamp(40px,4.6vw,84px) var(--pad)}section h2{font-size:clamp(34px,3.4vw,62px)}section p{max-width:42em}
+.sd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,80px);border-top:3px solid var(--ink)}.sd form{margin-top:20px;display:grid;gap:14px;max-width:460px}.sd label{font-weight:700}.sd input{display:block;width:100%;min-height:52px;border:2px solid var(--ink);border-radius:4px;padding:8px 12px;font-weight:400;margin-top:4px;background:#fff}.er{color:var(--red);font-weight:700}
+.ph{background:var(--wall);border:2px solid var(--ink);border-radius:4px;overflow:hidden;max-width:520px}.ph img{display:block;width:100%;height:auto}.ph .in{padding:18px 20px 20px}.ph h3{font-size:30px}.ph ul{list-style:none;padding:0;margin:12px 0}.ph li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line)}.ph li span:last-child{text-align:right;white-space:nowrap}
+.lk{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}.own{background:var(--ink);color:#fff}.own p{margin-top:12px}.own .go{border-color:#fff;background:#fff;color:var(--ink);margin-top:20px}.own .go:hover{background:var(--hi)}.own :focus-visible{outline-color:var(--hi)}
+@media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}.lf{z-index:3;border-bottom:3px solid var(--ink);background:var(--wall)}.st{height:min(66vw,40vh);min-height:230px}.pn{border-left:0}.hint{display:none}.all{right:10px;bottom:10px}.sd{grid-template-columns:minmax(0,1fr)}.op{padding-left:0}}
+@media(max-width:560px){.demo{flex-wrap:nowrap;gap:16px;line-height:1.3}.demo a{flex:none;max-width:40%;text-align:right}.hr .go{display:none}.tt{padding:10px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.tt strong{font-size:27px}.tt p{display:none}.tt .go{width:auto;padding:4px 16px}.jb b{font-size:26px}.jb label.h{padding:10px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.st canvas{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:20px">This page needs JavaScript.</p></noscript>
+<script src="../chat.js"></script>
+<script>
+'use strict';
+/* Sizes are measured on the 3D house: deck 12.3 x 9.8 ft, room 12.2 x 14.1 ft, roof both slopes plus the garage. Prices come from the owner's numbers in chat.js. */
+const SIZE={deck:121,add:172,roof:1040};
+/* job: [question, [colour key, EN, ES, dark, light, swatch] ...] and where the colour goes: [groups, material] */
+const J={
+deck:{o:[{q:['Boards','Madera'],g:[['deck'],'deck'],c:[['cedar','Cedar','Cedro',0x9c6b40,0xbd8857,'#b07a4b'],['gray','Gray composite','Compuesto gris',0x7c8082,0xa3a7a8,'#8f9395'],['walnut','Dark walnut','Nogal oscuro',0x50372a,0x705140,'#604435']]}]},
+roof:{o:[{q:['Shingles','Tejas'],g:[['roof','garage','done'],'roof'],c:[['charcoal','Charcoal','Carbón',0x33383c,0x545a5f,'#43494e'],['clay','Terracotta','Terracota',0x8c4630,0xb5694b,'#a2573c'],['green','Forest green','Verde bosque',0x35513f,0x56745f,'#466350'],['silver','Light gray','Gris claro',0x8f9599,0xb9bec1,'#a5abaf']]}]},
+kitchen:{o:[{q:['Cabinets','Gabinetes'],g:[['kitchen'],'cab'],c:[['navy','Navy','Azul marino',0x2b4a60,0x36596f,'#30516a'],['white','White','Blanco',0xe9e8e3,0xf7f6f2,'#f1f0eb'],['sage','Sage green','Verde salvia',0x7d8f78,0x97a892,'#8a9c85'],['black','Black','Negro',0x26292b,0x373b3d,'#2e3234']]},{q:['Counters','Encimera'],g:[['kitchen'],'stone'],c:[['quartz','White quartz','Cuarzo blanco',0xd8d4cb,0xefece5,'#e6e2da'],['soap','Dark stone','Piedra oscura',0x3c4245,0x565d60,'#495053']]}]},
+bath:{o:[{q:['Wall tile','Azulejo'],g:[['bath'],'pooltile'],c:[['teal','Ocean blue','Azul mar',0x2a7fa6,0x4aa3c6,'#3a91b6'],['white','White','Blanco',0xe4e9e9,0xf7fafa,'#f0f4f4'],['coal','Charcoal','Carbón',0x3a4044,0x555c61,'#484e53'],['clay','Terracotta','Terracota',0xa8583c,0xc97b5c,'#b9694c']]}]},
+add:{o:[]}};
+/* the house before the job: a tired roof, oak cabinets, beige tile */
+const OLD=[[['roof','garage','done'],'roof',0x6b6257,0x8d8375],[['kitchen'],'cab',0xa2763f,0xbd9258],[['kitchen'],'stone',0xb9a98a,0xcbbd9f],[['bath'],'pooltile',0xcabb9c,0xdccfb4]];
+const X={en:{note:'Demo. Nivel Builders and its prices are invented.',tbs:'More work by Wuevas',ot:'Español',h1:'Build it on the house. Watch the price.',lead:'Pick the jobs you want and the colors you like. The house changes as you choose.',est:'Get a free estimate',hint:'Drag to turn it',all:'See the whole house',alt:'Drawing of a house with a garage, a pool and a shed',
+d:{deck:['Deck','12 by 10 feet, with rails and steps'],add:['Extra room','12 by 14 feet, with a glass door'],roof:['New roof','1,040 square feet, garage included'],kitchen:['New kitchen','Cabinets, counters and island'],bath:['New bathroom','Tile, tub and vanity']},
+t0:'Nothing added yet',t1:'Tap a job to add it.',t2:n=>`Usual price for ${n===1?'this job':'these '+n+' jobs'}. The exact one comes in writing after a free visit.`,go:'Send my design',s:'Send your design',sp:'We call you, come to measure, and send the exact price in writing.',n:'Your name',p:'Phone',sb:'Send it',er:'Please add your name and a phone number with 10 digits.',
+o:'What the builder gets',op:'This is the message that lands on his phone.',od:'In this demo it stays on your screen. Nothing is sent or stored.',ow:n=>`${n} wants a visit`,ot1:'Usual price shown',lk:'Copy a link to my design',lo:'Link copied',lb:'Copy the address at the top of the page',
+b:'Are you a builder?',bp:'Your customers pick the jobs and the colors before they call. You get their name with a picture of what they want and the price they already saw. We set it up with your jobs and your prices.',bb:'Ask us about it',ft:'Nivel Builders, Tampa, FL. Invented for this demo, prices included.'},
+es:{note:'Demo. Nivel Builders y sus precios son inventados.',tbs:'Más trabajos de Wuevas',ot:'English',h1:'Constrúyelo en la casa. Mira el precio.',lead:'Elige las obras que quieres y los colores que te gustan. La casa cambia mientras eliges.',est:'Pedir visita gratis',hint:'Arrastra para girarla',all:'Ver toda la casa',alt:'Dibujo de una casa con garaje, piscina y cobertizo',
+d:{deck:['Terraza','12 por 10 pies, con baranda y escalones'],add:['Cuarto extra','12 por 14 pies, con puerta de vidrio'],roof:['Techo nuevo','1,040 pies cuadrados, con el garaje'],kitchen:['Cocina nueva','Gabinetes, encimera e isla'],bath:['Baño nuevo','Azulejo, bañera y lavamanos']},
+t0:'Todavía no agregaste nada',t1:'Toca una obra para agregarla.',t2:n=>`Precio normal de ${n===1?'esta obra':'estas '+n+' obras'}. El exacto te llega por escrito después de una visita gratis.`,go:'Enviar mi diseño',s:'Envía tu diseño',sp:'Te llamamos, vamos a medir y te mandamos el precio exacto por escrito.',n:'Tu nombre',p:'Teléfono',sb:'Enviar',er:'Escribe tu nombre y un teléfono de 10 dígitos.',
+o:'Lo que recibe el constructor',op:'Este es el mensaje que le llega al teléfono.',od:'En este demo se queda en tu pantalla. No se envía ni se guarda nada.',ow:n=>`${n} quiere una visita`,ot1:'Precio que vio',lk:'Copiar el enlace de mi diseño',lo:'Enlace copiado',lb:'Copia la dirección de arriba',
+b:'¿Eres constructor?',bp:'Tus clientes eligen las obras y los colores antes de llamar. Tú recibes su nombre con una imagen de lo que quieren y el precio que ya vieron. Lo armamos con tus obras y tus precios.',bb:'Pregúntanos',ft:'Nivel Builders, Tampa, FL. Inventado para este demo, también los precios.'}};
+const Q=new URLSearchParams(location.search),$=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,KEYS=['deck','add','roof','kitchen','bath'];
+let ui=Q.get('lang')==='es'?'es':'en',api=null,stage=null,sent=null,pic='';
+/* the design lives in the address, so a link opens the same house */
+const on={},col={};for(const k of KEYS){const v=Q.get(k);on[k]=v!==null;const p=(v||'').split('.');col[k]=J[k].o.map((o,i)=>o.c.some(c=>c[0]===p[i])?p[i]:o.c[0][0])}
+const L=()=>ui==='es'?1:0,rng=k=>{const[a,b]=F.price[k],m=SIZE[k]||1,r=n=>m===1?n:Math.round(n*m/100)*100;return[r(a),r(b)]},money=r=>`${usd(r[0])} – ${usd(r[1])}`,picked=()=>KEYS.filter(k=>on[k]),total=()=>picked().reduce((s,k)=>{const r=rng(k);return[s[0]+r[0],s[1]+r[1]]},[0,0]);
+const qs=()=>'?lang='+ui+picked().map(k=>`&${k}=${col[k].join('.')}`).join('');
+const look=()=>{if(!api)return;api.show('deck',on.deck);api.show('done',on.add);for(const o of OLD)api.tone(...o);for(const k of picked())J[k].o.forEach((o,i)=>{const c=o.c.find(c=>c[0]===col[k][i]);api.tone(o.g[0],o.g[1],c[3],c[4])})};
+const nameOf=(o,key)=>o.c.find(c=>c[0]===key)[1+L()];
+function jobs(){const t=X[ui],l=L();return KEYS.map(k=>`<div class="jb${on[k]?' on':''}" data-j="${k}"><label class="h"><input type="checkbox" data-t="${k}"${on[k]?' checked':''}><span><b>${t.d[k][0]}</b><small>${t.d[k][1]}</small></span><span class="pr">${money(rng(k)).replace(' – ','<br>– ')}</span></label>${on[k]&&J[k].o.length?`<div class="op">${J[k].o.map((o,i)=>`<p id="q-${k}${i}">${o.q[l]}</p><div role="group" aria-labelledby="q-${k}${i}">${o.c.map(c=>`<button class="sw" type="button" data-c="${k}|${i}|${c[0]}" aria-pressed="${col[k][i]===c[0]}"><i style="background:${c[5]}"></i>${c[1+l]}</button>`).join('')}</div>`).join('')}</div>`:''}</div>`).join('')}
+function tot(){const t=X[ui],n=picked().length;return`<div aria-live="polite"><strong>${n?money(total()):t.t0}</strong><p>${n?t.t2(n):t.t1}</p></div><button class="go" type="button" id="send"${n?'':' disabled'}>${t.go}</button>`}
+function side(f){$('#jobs').innerHTML=jobs();$('#tot').innerHTML=tot();$('#send').onclick=()=>$('#sd').scrollIntoView({behavior:still?'auto':'smooth'});
+document.querySelectorAll('[data-t]').forEach(c=>c.onchange=()=>{const k=c.dataset.t;on[k]=c.checked;go(k,`[data-t=${k}]`)});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const[k,i,v]=b.dataset.c.split('|');col[k][i]=v;go(k,`[data-c="${b.dataset.c}"]`)});if(f)$(f).focus({preventScroll:true})}
+function go(k,f){history.replaceState(null,'',qs());sent=null;side(f);look();api&&api.pick(on[k]?k:null);$('.hint').classList.add('nx');$('#all').hidden=!on[k];card()}
+function card(){const t=X[ui],l=L(),e=$('#ph'),n=picked().length;$('#sd').hidden=!n;if(!n)return;if(api)pic=api.photo(960,620);
+const who=sent||[l?'Ana Rivera':'Ana Rivera','(813) 555-0188'];
+e.innerHTML=`${pic?`<img src="${pic}" width="960" height="620" alt="">`:''}<div class="in"><h3></h3><p class="tel"></p><ul>${picked().map(k=>`<li><span><b style="font-weight:700">${t.d[k][0]}</b>${J[k].o.length?', '+J[k].o.map((o,i)=>nameOf(o,col[k][i])).join(', ').toLowerCase():''}</span><span>${money(rng(k))}</span></li>`).join('')}<li><b>${t.ot1}</b><b>${money(total())}</b></li></ul></div>`;
+e.querySelector('h3').textContent=t.ow(who[0]);e.querySelector('.tel').textContent=who[1]}
+function draw(){const t=X[ui];document.documentElement.lang=ui;
+$('#app').innerHTML=`<div class="demo"><span>${t.note}</span><a href="https://wuevas.com/${ui==='es'?'es/':''}">${t.tbs}</a></div>
+<div class="hd"><header><a class="nm" href="../?lang=${ui}">Nivel Builders</a><div class="hr"><button class="ln" id="lg" type="button" lang="${ui==='es'?'en':'es'}">${t.ot}</button><a class="go" href="../?lang=${ui}#estimate">${t.est}</a></div></header><div class="ttl"><h1>${t.h1}</h1><p>${t.lead}</p></div></div>
+<main><div class="app"><div class="lf"><div id="slot"></div></div><div class="pn"><div id="jobs"></div><div class="tt" id="tot"></div></div></div>
+<section class="sd" id="sd" hidden><div><h2>${t.s}</h2><p style="margin-top:12px">${t.sp}</p><form id="ef" novalidate><label>${t.n}<input id="e-n" autocomplete="name"></label><label>${t.p}<input id="e-p" type="tel" autocomplete="tel" inputmode="tel"></label><p class="er" role="alert" hidden>${t.er}</p><button class="go" type="submit">${t.sb}</button></form><div class="lk"><button class="ln" type="button" id="lk">${t.lk}</button></div></div><div><h2>${t.o}</h2><p style="margin:12px 0 18px">${t.op} ${t.od}</p><div class="ph" id="ph" aria-live="polite"></div></div></section>
+</main><footer style="background:var(--ink);color:#fff;padding:0 var(--pad) 30px;font-size:16px"><p>${t.ft}</p></footer>`;
+if(!stage){stage=document.createElement('div');stage.className='st';stage.innerHTML='<img src="house.webp?v=30d7bcd8" width="1200" height="800" alt=""><span class="hint"></span><button class="all" id="all" type="button" hidden></button>'}
+stage.querySelector('img').alt=t.alt;stage.querySelector('.hint').textContent=t.hint;stage.querySelector('#all').textContent=t.all;$('#slot').replaceWith(stage);
+$('#all').onclick=()=>{api&&api.pick(null);$('#all').hidden=true};
+$('#lg').onclick=()=>{ui=ui==='es'?'en':'es';history.replaceState(null,'',qs());draw()};
+$('#ef').onsubmit=e=>{e.preventDefault();const n=$('#e-n').value.trim(),p=$('#e-p').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''),ok=n&&p.length===10;$('.er').hidden=!!ok;if(!ok){(n?$('#e-p'):$('#e-n')).focus();return}sent=[n,`(${p.slice(0,3)}) ${p.slice(3,6)}-${p.slice(6)}`];card();$('#ph').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})};
+$('#lk').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#lk').textContent=t.lo}catch{$('#lk').textContent=t.lb}};side();card()}
+const tap=id=>{if(!KEYS.includes(id))return;if(!on[id])on[id]=true;go(id);const r=$(`[data-j=${id}]`);innerWidth>960&&r.scrollIntoView({behavior:still?'auto':'smooth',block:'nearest'})};
+draw();
+const load=()=>import('../permits/house.js?v=1313d718').then(async m=>{api=await m.start(stage,{onPick:tap,still,more:['./room.bin?v=8450b334'],calm:true});api.show('add',false);look();card();requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.add('on')))}).catch(e=>{console.warn(e);api=null;stage.querySelector('.hint').hidden=true;stage.querySelectorAll('canvas').forEach(c=>c.remove())});
+'requestIdleCallback'in window?requestIdleCallback(load,{timeout:1200}):setTimeout(load,300);
+</script>
+</body>
+</html>
