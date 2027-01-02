@@ -34,10 +34,11 @@ const look = () => {
   for (const e of document.querySelectorAll('a,button')) {
     if (!vis(e) || e.closest('[aria-hidden=true]')) continue;
     const own = getComputedStyle(e);
-    const painted = e.innerText.trim() || [...e.querySelectorAll('img,svg,canvas,picture,i,span')].some((c) => { const r = c.getBoundingClientRect(); return vis(c) && (c.tagName !== 'SPAN' && c.tagName !== 'I' || getComputedStyle(c).backgroundImage !== 'none' || getComputedStyle(c).backgroundColor !== 'rgba(0, 0, 0, 0)' || getComputedStyle(c, '::before').content !== 'none') && r.width > 3; })
+    const painted = e.innerText.trim() || [...e.querySelectorAll('img,svg,canvas,picture,i,span')].some((c) => { const r = c.getBoundingClientRect(); return r.width > 3 && r.height >= 1 && getComputedStyle(c).display !== 'none' && getComputedStyle(c).visibility !== 'hidden' && (c.tagName !== 'SPAN' && c.tagName !== 'I' || getComputedStyle(c).backgroundImage !== 'none' || getComputedStyle(c).backgroundColor !== 'rgba(0, 0, 0, 0)' || getComputedStyle(c, '::before').content !== 'none'); })
       || own.backgroundImage !== 'none' || getComputedStyle(e, '::before').content !== 'none' || getComputedStyle(e, '::after').content !== 'none';
     const r = e.getBoundingClientRect();
-    if (!painted && r.width < 400 && (own.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(own.borderTopWidth) > 0)) out.push(`button with nothing in it: ${name(e)} ${Math.round(r.width)}x${Math.round(r.height)}`);
+    const dot = r.width < 18 && r.height < 18 && e.getAttribute('aria-label'); // the small dots of a photo row
+    if (!painted && !dot && r.width < 400 && (own.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(own.borderTopWidth) > 0)) out.push(`button with nothing in it: ${name(e)} ${Math.round(r.width)}x${Math.round(r.height)}`);
   }
   const over = document.documentElement.scrollWidth - innerWidth; if (over > 2) out.push(`page moves sideways by ${over} px`);
   if (/undefined|\[object Object\]|NaN|\{\{/.test(document.body.innerText)) out.push('code showing in the text');
@@ -62,9 +63,12 @@ async function visit(pg, [w, h], again) {
   if (f.length) await p.screenshot({path: `walk-out/${pg.u.replace(/\W+/g, '_').slice(0, 70)}_${w}.jpg`, type: 'jpeg', quality: 60}).catch(() => {});
   await c.close(); return [...new Set(f)];
 }
-for (const pg of PAGES.filter((x) => x.u.includes(only))) for (const s of SIZES) {
-  n++; for (const t of await visit(pg, s)) { const line = `${pg.u} at ${s[0]}: ${t}`, k = Object.keys(KNOWN).find((x) => line.includes(x)); (k ? noted : bad).push(k ? `${line} (known: ${KNOWN[k]})` : line); }
-}
+const jobs = PAGES.filter((x) => x.u.includes(only)).flatMap((pg) => SIZES.map((z) => [pg, z]));
+await Promise.all([1, 2, 3, 4].map(async () => { for (let j; (j = jobs.shift());) {
+  const [pg, z] = j; n++;
+  for (const t of await visit(pg, z)) { const line = `${pg.u} at ${z[0]}: ${t}`, k = Object.keys(KNOWN).find((x) => line.includes(x)); (k ? noted : bad).push(k ? `${line} (known: ${KNOWN[k]})` : line); }
+} }));
+bad.sort(); noted.sort();
 await b.close();
 const text = [`WALK ${new Date().toISOString()}: ${n} visits, ${bad.length} broken, ${noted.length} known`, ...bad.map((x) => `BROKEN ${x}`), ...noted.map((x) => `KNOWN ${x}`)].join('\n');
 console.log(text); fs.writeFileSync('walk-out/result.txt', text + '\n');
