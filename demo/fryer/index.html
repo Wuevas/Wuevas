@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tap the fryer. A 3D machine that answers the buyer (demo by Wuevas)</title>
+<meta name="description" content="A 3D fryer that comes apart, answers what a buyer asks and teaches the crew to filter the oil. A demo; the machine is invented.">
+<link rel="icon" href="data:,">
+<style>@font-face{font-family:"Barlow";font-weight:400;src:url(barlow-400.woff2) format("woff2");font-display:swap}@font-face{font-family:"Barlow";font-weight:600;src:url(barlow-600.woff2) format("woff2");font-display:swap}@font-face{font-family:"Barlow";font-weight:700;src:url(barlow-700.woff2) format("woff2");font-display:swap}@font-face{font-family:"Barlow Semi Condensed";font-weight:700;src:url(barlow-semi-700.woff2) format("woff2");font-display:swap}</style>
+<style>
+:root{color-scheme:light;--ink:#171f1e;--tile:#98402c;--tile2:#7c3122;--steel:#e4e8e7;--blue:#0a63c2;--line:#b8c0be}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--steel);color:var(--ink);font:400 17px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.demo{background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:4px 20px;padding:0 clamp(16px,2vw,32px);min-height:46px;font-size:16px;line-height:1.3}.demo a{color:#fff;font-weight:700;min-height:44px;display:inline-flex;align-items:center;flex:none;text-underline-offset:4px}.demo :focus-visible{outline-color:#fff}
+main{height:calc(100svh - 46px);min-height:640px;display:flex;flex-direction:column}
+.work{position:relative;flex:1;overflow:hidden;background:linear-gradient(#edf0ef 0 50%,#dfe4e2)}#stage{position:absolute;inset:0}#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;outline:0;cursor:grab;touch-action:pan-y}
+#pin{position:absolute;left:0;top:0;background:var(--blue);color:#fff;font-weight:700;padding:5px 11px;border-radius:3px;pointer-events:none;white-space:nowrap;max-width:60vw;overflow:hidden;text-overflow:ellipsis}#pin::after{content:"";position:absolute}
+.dim{position:absolute;left:0;top:0;background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:700;padding:1px 8px;border-radius:3px;pointer-events:none;white-space:nowrap}
+header{display:flex;align-items:center;gap:8px clamp(18px,2.4vw,40px);padding:12px clamp(16px,2vw,32px);background:#fff;border-bottom:2px solid var(--ink)}
+h1{font-size:clamp(40px,4.2vw,68px);white-space:nowrap}header p{font-size:clamp(17px,1.35vw,21px);flex:1;line-height:1.35;text-wrap:balance}
+#lang{flex:none;background:#fff;border:2px solid var(--ink);border-radius:3px;min-height:44px;padding:0 16px;font-weight:700}
+#apart{position:absolute;z-index:2;left:clamp(16px,2vw,32px);bottom:clamp(16px,2vw,28px);background:#fff;border:2px solid var(--ink);border-radius:3px;min-height:50px;padding:0 20px;font-weight:700;font-size:18px}#apart:hover{background:#eef1f0}#apart[aria-pressed=true]{background:var(--ink);color:#fff}
+.tag{position:absolute;left:0;top:0;background:#fff;color:var(--ink);font-weight:700;font-size:15px;padding:2px 8px;border-radius:3px;box-shadow:0 1px 5px #0003;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .25s}.tag.on{opacity:1}
+.num{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.num b{font:700 66px/1 "Barlow Semi Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}.num span{font-weight:700;font-size:18px}#fl{padding:5px 11px;border-radius:3px;background:var(--steel)}#fl.on{background:#d9480f;color:#fff}#ch{width:100%;height:120px;display:block;margin:12px 0 4px;background:#f2f4f3;border-radius:3px}.st{font-weight:700;min-height:28px}.fine{font-size:15px;color:#4a5553;margin-top:12px}
+#panel{position:absolute;z-index:2;right:clamp(16px,2vw,32px);top:clamp(16px,2vw,28px);max-height:calc(100% - 2*clamp(16px,2vw,28px));width:clamp(350px,31vw,470px);background:#fff;border:2px solid var(--ink);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink);flex:none}.tabs button{border:0;background:#fff;min-height:58px;font-weight:700;font-size:17px;padding:4px 6px}.tabs button+button{border-left:2px solid var(--ink)}.tabs [aria-selected=true]{background:var(--tile);color:#fff}
+#body{overflow-y:auto;padding:20px 22px 22px;flex:1}
+#qs{list-style:none;margin:0;padding:0}#qs button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);min-height:52px;padding:9px 0;font-weight:700;font-size:18px}#qs button:hover{color:var(--blue)}#qs [aria-expanded=true]{border-bottom:0;color:var(--blue);padding-bottom:2px}
+#qs .a{border-bottom:1px solid var(--line);padding:0 0 15px}.a b{display:block;font:700 27px/1.15 "Barlow Semi Condensed","Arial Narrow",sans-serif;margin-bottom:5px}.a small{display:block;margin-top:7px;font-size:15px;color:#4a5553}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:20px;border:0;border-radius:3px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;padding:6px 16px}.go:hover{background:#33403e}.go.q{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.msg{margin-top:16px;background:var(--steel);padding:14px 16px;border-radius:3px}.msg p+p{margin-top:6px}.msg small{display:block;margin-top:9px;font-size:15px}
+.warn{background:var(--tile);color:#fff;font-weight:600;padding:12px 15px;border-radius:3px;margin-bottom:18px}
+#bar{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:16px}#bar i{height:9px;background:var(--steel);border-radius:2px}#bar i.on{background:var(--blue)}
+.step h2{font-size:clamp(30px,2.4vw,38px)}.step p{margin-top:9px;font-size:18px}.nav{display:grid;grid-template-columns:auto 1fr;gap:10px}.nav .go{width:auto}.nav.one{grid-template-columns:1fr}
+footer{background:var(--ink);color:#fff;padding:26px clamp(16px,3vw,48px) 30px}footer h2{font-size:clamp(28px,2.6vw,42px)}footer p{margin-top:9px;max-width:48em}
+@media(max-width:860px){main{height:auto;min-height:0;display:block}.work{overflow:visible;background:var(--steel)}#stage{position:relative;height:min(50svh,430px);min-height:330px;inset:auto}#apart{bottom:auto;top:12px;min-height:46px;font-size:16px;padding:0 14px}.tag{font-size:14px;padding:1px 6px}.tag.x{display:none}header{display:grid;grid-template-columns:1fr auto;padding:10px 16px 12px}h1{font-size:38px}header p{grid-column:1/-1;grid-row:2;font-size:17px}#panel{position:static;width:auto;max-height:none;border-width:2px 0;border-radius:0}#body{overflow:visible;padding:18px 16px 24px}}
+</style>
+<div class="demo"><span id="note"></span><a id="more" href="https://wuevas.com/"></a></div>
+<main>
+<header><h1 id="h1">Tap the fryer.</h1><p id="sub">It answers the buyer before the sale and teaches the crew after it.</p><button id="lang" lang="es">Español</button></header>
+<div class="work"><div id="stage" class="st"><div id="pin" hidden></div><button id="apart" aria-pressed="false"></button></div>
+<section id="panel" aria-live="polite"><div class="tabs" role="tablist"><button role="tab" id="t0" aria-controls="body"></button><button role="tab" id="t2" aria-controls="body"></button><button role="tab" id="t1" aria-controls="body"></button></div><div id="body" role="tabpanel"></div></section></div>
+</main>
+<footer><h2 id="fh">An example machine, drawn from scratch.</h2><p id="fp"></p></footer>
+<script type="module" src="fryer.js?v=be4d1831"></script>
+<noscript><p style="padding:20px">This page needs JavaScript.</p></noscript></body></html>

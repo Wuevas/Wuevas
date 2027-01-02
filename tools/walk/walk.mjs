@@ -11,11 +11,12 @@ const solid = async (p) => { // the 3D picture really started and is not one fla
   const shot = await p.locator('.st canvas').first().screenshot(); if (shot.length < 15000) throw new Error(`3D picture looks empty (${shot.length} bytes)`);
 };
 const PAGES = [
-  {u: `${W}/`, must: [has(/Build it in 3D/)]}, {u: `${W}/es/`, must: [has(/Arma tu obra en 3D/)]}, {u: `${W}/privacy.html`},
+  {u: `${W}/`, must: [has(/Build it in 3D/), has(/Machine in 3D/)]}, {u: `${W}/es/`, must: [has(/Arma tu obra en 3D/), has(/Máquina en 3D/)]}, {u: `${W}/privacy.html`},
   {u: `${W}/demo/costo-claro/`, must: [has(/Tacos de bistec/)]}, {u: `${W}/demo/quoteflow/`, must: [has(/Recent quotes/)]},
   {u: `${W}/demo/catering/`, must: [has(/\$536/)]}, {u: `${W}/demo/construction/`, must: [has(/What jobs usually cost/)]},
   {u: `${W}/demo/construction/permits/?lang=en`, must: [solid, tap('button:has-text("Kitchen")'), has(/Depends on the job/)]},
   {u: `${W}/demo/construction/build/?lang=es`, must: [solid, async (p) => p.locator('input[type=checkbox]').first().check({force: true}), has(/\$4,600/)]},
+  {u: `${W}/demo/fryer/?lang=en`, must: [solid, tap('#t2'), tap('#dr'), has(/Cooking|Back to 350/), tap('#t1'), tap('#nx'), has(/Lift the baskets/)]}, {u: `${W}/demo/fryer/?lang=es`, must: [solid, tap('[data-i="1"]'), has(/NFPA 96/)]},
   {u: `${B}/`, must: [has(/From \$399/)]}, {u: `${B}/es/`}, {u: `${B}/plato/`, must: [has(/\$2\.75/)]}, {u: `${B}/privacy/`}, {u: `${B}/demo/catering/?lang=es`},
   {u: `${B}/demo/construction/?lang=es`}, {u: `${B}/demo/construction/permits/?lang=es`, must: [solid]},
   {u: `${B}/demo/construction/build/?lang=en`, must: [solid, async (p) => p.locator('input[type=checkbox]').first().check({force: true}), has(/\$4,600/)]},
