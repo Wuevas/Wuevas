@@ -1,0 +1,24 @@
+name: walk
+# Opens every public page we run at four screen sizes, every 3 hours, after each change here, and on demand (Actions > walk > Run).
+on:
+  schedule: [{cron: '17 */3 * * *'}]
+  push: {branches: [main]}
+  pull_request: {paths: ['tools/walk/**', '.github/workflows/walk.yml']}
+  workflow_dispatch: {inputs: {only: {description: 'only pages whose address has this word', required: false}}}
+permissions: {contents: read}
+concurrency: {group: walk-${{ github.ref }}, cancel-in-progress: true}
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: mkdir -p /tmp/pw && npm init -y >/dev/null && npm i --no-save playwright@1.58 && npx playwright install --with-deps chromium
+      - if: github.event_name == 'push'
+        run: sleep 150 # Cloudflare needs about two minutes to publish
+      - run: node tools/walk/walk.mjs "${{ github.event.inputs.only }}"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: walk, path: walk-out, retention-days: 7}
